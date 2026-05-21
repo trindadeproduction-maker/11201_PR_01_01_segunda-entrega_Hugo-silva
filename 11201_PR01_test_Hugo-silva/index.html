@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Profesional Interactivo - ConflictSync 2026</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="apple-touch-icon" href="img/app-icon.svg">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <main class="app-container">
+        
+        <section id="screen-landing" class="screen">
+            <div class="brand-header">
+                <div class="brand-mark"><img src="img/icon-mark.svg" alt="ConflictSync Nexus icon mark"></div>
+                <div>
+                    <div class="brand-wordmark">CONFLICTSYNC NEXUS</div>
+                    <div class="brand-subtitle">Where structural conflict creates synchronized harmony.</div>
+                </div>
+            </div>
+            <h1>Descubre tu perfil profesional ante entornos de alta presión</h1>
+            <p>Responde a situaciones de la vida real y genera de forma automática los insights de habilidades blandas clave para tu CV y LinkedIn.</p>
+            <button id="btn-to-onboarding" class="btn-primary">Empezar Test</button>
+            <small class="landing-note">Brutalist precision, cyberpunk clarity.</small>
+        </section>
+
+        <section id="screen-onboarding" class="screen hidden">
+            <h2>¿Qué vas a obtener?</h2>
+            <div class="cards-container">
+                <div class="card"><span class="card-icon" role="img" aria-label="Perfil">🧬</span> <strong>Arquetipo Principal</strong> validado científicamente.</div>
+                <div class="card"><span class="card-icon" role="img" aria-label="Habilidades">✍️</span> <strong>Soft Skills</strong> redactadas para reclutadores.</div>
+                <div class="card"><span class="card-icon" role="img" aria-label="Gráficos">📊</span> <strong>Índices Relacionales</strong> y gráficos interactivos.</div>
+            </div>
+            <button id="btn-to-intro" class="btn-primary">Continuar</button>
+        </section>
+
+        <section id="screen-intro-test" class="screen hidden">
+            <h2>Vamos a descubrir tu estilo</h2>
+            <p>Verás escenarios reales de tensión y dinámica laboral.<br> Elige la opción que más se parezca a cómo actuarías en tu día a día.</p>
+            <div class="instruction-box">💡 <em>El motor evalúa consistencia latente. Responde con naturalidad.</em></div>
+            <button id="btn-start-quiz" class="btn-primary">Comenzar test</button>
+        </section>
+
+        <section id="screen-quiz" class="screen hidden">
+            <div class="quiz-header">
+                <div class="progress-bar-container">
+                    <div id="progress-bar" style="width: 0%;"></div>
+                </div>
+                <div id="phase-title-card" class="phase-title-card">
+                    <span id="phase-icon" class="phase-icon">🧭</span>
+                    <div class="phase-copy">
+                        <span id="phase-label" class="phase-label">Fase 1</span>
+                        <span id="phase-title-text" class="phase-title-text">Autopercepción</span>
+                    </div>
+                </div>
+                <span id="progress-text">Pregunta 1 de X</span>
+            </div>
+            
+            <div id="quiz-question-container">
+                <h3 id="question-text">Aquí irá el texto de la pregunta</h3>
+                <div id="swipe-container" class="swipe-container">
+                        <div id="swipe-cards" class="swipe-cards"></div>
+                </div>
+                <div id="timer-overlay" class="timer-overlay hidden">
+                    <div class="timer-card">
+                        <div id="timer-bar" class="timer-bar" style="width:100%"></div>
+                        <div id="timer-text" class="timer-text">20s</div>
+                    </div>
+                </div>
+            </div>
+            <div id="midpoint-hito" class="midpoint hidden">
+                <div class="midpoint-card">
+                    <div class="midpoint-badge">Has desbloqueado una fortaleza</div>
+                    <p>Estás justo a la mitad. Has avanzado mucho — sigue así para obtener tu perfil completo.</p>
+                    <button id="btn-mid-continue" class="btn-primary">Continuar</button>
+                </div>
+            </div>
+        </section>
+
+<section id="screen-results" class="screen hidden">
+    <h2>Tu Perfil Profesional</h2>
+    <div id="profile-output" class="badge-profile">CALCULANDO...</div>
+    <div class="profile-tribute">
+        <img id="result-profile-image" src="img/morpheus-tribute.svg" alt="Inspiración de perfil profesional">
+        <div class="profile-tribute-copy">
+            <h3>Inspiración de tu perfil</h3>
+            <p id="profile-match-quote" class="quote">“A veces, la decisión más clara solo aparece cuando aceptas la tensión como combustible estratégico.” — Morpheus</p>
+            <p id="profile-match-caption" class="profile-match-caption">Perfil inspirado en un líder de decisión firme, acompañado por una imagen y frase representativas.</p>
+        </div>
+    </div>
+    <div class="metrics-grid">
+        <div class="metric-box">
+            <div id="cri-val" class="metric-val">--</div>
+            <div class="metric-lbl">Resolution Index (CRI)</div>
+        </div>
+        <div class="metric-box">
+            <div id="consistency-val" class="metric-val">--</div>
+            <div class="metric-lbl">Coherencia Psicométrica</div>
+        </div>
+    </div>
+
+    <div id="coherence-alert" class="alert-coherence hidden">
+        ⚠️ <strong>Aviso de Consistencia:</strong> Tus respuestas reflejan un patrón con ligeras contradicciones. Te recomendamos repetir la evaluación respondiendo de forma más natural.
+    </div>
+
+    <div class="badges-section">
+        <div class="badges-header">
+            <div>
+                <h3>Tus Insignias</h3>
+                <p class="badges-subtitle">Sigue acumulando reconocimientos por tu estilo de resolución.</p>
+            </div>
+            <div id="badge-count" class="badge-count">0 insignias</div>
+        </div>
+        <div id="badges-container" class="badges-container"></div>
+        <div id="badge-highlight" class="badge-highlight hidden"></div>
+    </div>
+
+    <div class="output-textarea-container">
+        <p><strong>Competencias Destacadas (Soft Skills):</strong></p>
+        <div id="skills-tags-container" class="tags-container">
+            </div>
+    </div>
+
+    <div class="output-textarea-container">
+        <p><strong>Extracto optimizado para CV / Perfil:</strong></p>
+        <div id="cv-paragraph" class="output-box">Generando extracto personalizado profesional...</div>
+    </div>
+
+    <button id="btn-copy-cv" class="btn-primary">Copiar Habilidades para CV</button>
+    <button id="btn-restart" class="btn-secondary">Reiniciar Test</button>
+</section>
+
+    </main>
+
+    <script src="js/questions.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

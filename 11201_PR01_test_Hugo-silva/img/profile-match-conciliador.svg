@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="gradCn" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffd6a5" />
+      <stop offset="100%" stop-color="#fb6107" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="36" fill="#2f1a10" />
+  <ellipse cx="150" cy="120" rx="70" ry="75" fill="url(#gradCn)" opacity="0.9" />
+  <path d="M110 180 Q150 220 190 180" fill="none" stroke="#fff3db" stroke-width="14" stroke-linecap="round" />
+  <path d="M120 110 C130 140, 170 140, 180 110" fill="none" stroke="#fff3db" stroke-width="12" stroke-linecap="round" />
+  <text x="150" y="270" text-anchor="middle" fill="#fff3db" font-family="Inter, sans-serif" font-size="22" font-weight="700">Conciliador</text>
+</svg>

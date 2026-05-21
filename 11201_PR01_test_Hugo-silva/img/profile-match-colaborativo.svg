@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="gradCo" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#8de3a8" />
+      <stop offset="100%" stop-color="#2b7a3e" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="36" fill="#0d2620" />
+  <circle cx="100" cy="140" r="50" fill="url(#gradCo)" opacity="0.9" />
+  <circle cx="200" cy="140" r="50" fill="url(#gradCo)" opacity="0.9" />
+  <path d="M100 190 Q150 240 200 190" fill="none" stroke="#e8f8ea" stroke-width="16" stroke-linecap="round" />
+  <text x="150" y="270" text-anchor="middle" fill="#e8f8ea" font-family="Inter, sans-serif" font-size="22" font-weight="700">Colaborativo</text>
+</svg>

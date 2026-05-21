@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" role="img" aria-labelledby="title">
+  <title id="title">ConflictSync Nexus app icon</title>
+  <rect width="280" height="280" fill="#000000" rx="36"/>
+  <path d="M60 76h36l44 70 44-70h36v128H60V76Z" fill="#0B1220" stroke="#00A3FF" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M82 210v-88l36 58h46" fill="none" stroke="#C0C0C0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 66l156 0" stroke="#00A3FF" stroke-width="8" opacity="0.35"/>
+  <path d="M66 214l156 0" stroke="#00A3FF" stroke-width="6" opacity="0.22"/>
+  <path d="M116 42l28 0" stroke="#00A3FF" stroke-width="10"/>
+</svg>
