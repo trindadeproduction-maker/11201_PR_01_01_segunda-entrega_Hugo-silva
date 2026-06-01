@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
-  <title id="title">ConflictSync Nexus icon mark</title>
-  <rect width="240" height="240" fill="#000000"/>
-  <path d="M60 44h40l40 72 40-72h40v152H60V44Z" fill="none" stroke="#00A3FF" stroke-width="16" stroke-linejoin="round"/>
-  <path d="M72 196v-88l32 56h44" fill="none" stroke="#C0C0C0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>

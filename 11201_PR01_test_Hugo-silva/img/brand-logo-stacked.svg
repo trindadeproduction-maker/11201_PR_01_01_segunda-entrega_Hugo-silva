@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title">
-  <title id="title">ConflictSync Nexus stacked logo</title>
-  <rect width="360" height="260" fill="#000000"/>
-  <path d="M28 28h36l28 44 28-44h36v160H28V28Z" fill="none" stroke="#00A3FF" stroke-width="12" stroke-linejoin="round"/>
-  <text x="96" y="110" fill="#FFFFFF" font-family="Helvetica Now Display, Neue Haas Grotesk, Inter, system-ui, sans-serif" font-size="38" font-weight="900" letter-spacing="0.2em">CONFLICTSYNC</text>
-  <text x="96" y="162" fill="#C0C0C0" font-family="Inter, IBM Plex Sans, system-ui, sans-serif" font-size="28" font-weight="500" letter-spacing="0.18em">NEXUS</text>
-  <line x1="96" y1="174" x2="312" y2="174" stroke="#00A3FF" stroke-width="4" opacity="0.6"/>
-</svg>
