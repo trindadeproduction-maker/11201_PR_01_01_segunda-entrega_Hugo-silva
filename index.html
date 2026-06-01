@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ConflictSync Nexus 2026 - Evaluación avanzada de resolución de conflictos y dinámica relacional">
+    <meta name="theme-color" content="#0E5BA8">
+    <title>ConflictSync Nexus 2026</title>
+    <link rel="icon" type="image/png" href="img/NTEC_05_logo_nexus_04.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+    </div>
+
+    <main id="app" class="app-container"></main>
+
+    <template id="screen-landing">
+        <section class="screen screen-landing">
+            <div class="landing-hero glass-panel landing-card">
+                <div class="landing-brand-section">
+                    <div class="landing-brand">
+                        <img src="img/logo.conflict.png" alt="Nexus 2026 logo" class="brand-mark brand-mark-large">
+                    </div>
+
+                    <h2 class="landing-title">Sistema Avanzado de Resolución de Conflictos y Dinámica Relacional</h2>
+                    <p class="landing-subtitle">Evaluación Conductual, Emocional y Estratégica para Empresas, Leadership y HRTech</p>
+
+                    <div class="hero-actions">
+                        <button class="primary-button" data-action="go-intro">Comenzar evaluación</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="screen-intro">
+        <section class="screen screen-intro">
+            <div class="intro-shell glass-panel">
+                <div class="intro-brand">
+                    <img src="img/NTEC_05_logo_nexus_04.png" alt="Nexus icon" class="nexus-icon">
+                </div>
+
+                <div class="screen-header">
+                    <div>
+                        <p class="screen-kicker">Paso 1</p>
+                        <h2>Antes de empezar</h2>
+                    </div>
+                </div>
+
+                <div class="intro-copy-block">
+                    <p class="intro-summary">Este diagnóstico está diseñado para darte claridad estratégica y confianza emocional, no para encasillarte.</p>
+                </div>
+
+                <div class="grid-cards intro-grid">
+                    <article class="info-card">
+                        <div class="info-card-top">
+                            <div class="card-icon">🧭</div>
+                            <h3>Sin respuestas correctas</h3>
+                        </div>
+                        <p>Responde con naturalidad y deja que la Dimension emerja auténtica.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card-top">
+                            <div class="card-icon">🤝</div>
+                            <h3>Dimension flexible</h3>
+                        </div>
+                        <p>Detectamos tendencias de liderazgo, mediación y cooperación.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card-top">
+                            <div class="card-icon">🔒</div>
+                            <h3>Confidencial</h3>
+                        </div>
+                        <p>El proceso es privado y enfocado en tu crecimiento.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card-top">
+                            <div class="card-icon">⚡</div>
+                            <h3>Rápido</h3>
+                        </div>
+                        <p>La experiencia está optimizada para completarse sin interrupciones.</p>
+                    </article>
+                </div>
+
+                <div class="footer-actions">
+                    <p class="tiny-copy">8 minutos • 38 preguntas • Interpretación estratégica</p>
+                    <div class="button-group">
+                        <button class="primary-button" data-action="go-landing">Anterior</button>
+                        <button class="primary-button primary-button-right" data-action="go-benefits">Siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="screen-benefits">
+        <section class="screen screen-benefits">
+            <div class="benefits-shell glass-panel">
+                <div class="intro-brand">
+                    <img src="img/NTEC_05_logo_nexus_04.png" alt="Nexus icon" class="nexus-icon">
+                </div>
+                <div class="screen-header">
+                    <div>
+                        <p class="screen-kicker">Paso 2</p>
+                        <h2>¿Qué obtienes?</h2>
+                    </div>
+                </div>
+
+                <div class="benefit-hero">
+                    <p class="intro-summary">Una Dimension completa con insights sobre tu estilo de conflicto, fortalezas y recomendaciones prácticas.</p>
+                </div>
+
+                <div class="benefit-grid benefits-grid-alt">
+                    <article class="benefit-card benefit-card-centered">
+                        <div class="benefit-icon">🧠</div>
+                        <h3>Dimension principal</h3>
+                    </article>
+                    <article class="benefit-card benefit-card-centered">
+                        <div class="benefit-icon">⭐</div>
+                        <h3>Fortalezas</h3>
+                    </article>
+                    <article class="benefit-card benefit-card-centered">
+                        <div class="benefit-icon">💬</div>
+                        <h3>Comunicación</h3>
+                    </article>
+                    <article class="benefit-card benefit-card-centered">
+                        <div class="benefit-icon">🎯</div>
+                        <h3>Liderazgo</h3>
+                    </article>
+                    <article class="benefit-card benefit-card-centered">
+                        <div class="benefit-icon">🤝</div>
+                        <h3>Negociación</h3>
+                    </article>
+                    <article class="benefit-card benefit-card-centered">
+                        <div class="benefit-icon">⚡</div>
+                        <h3>Recomendaciones IA</h3>
+                    </article>
+                </div>
+
+                <div class="footer-actions">
+                    <p class="tiny-copy">8-10 min • 38 preguntas</p>
+                    <div class="button-group">
+                        <button class="primary-button" data-action="go-intro">Anterior</button>
+                        <button class="primary-button primary-button-right" data-action="start-test">Siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="screen-test">
+        <section class="screen screen-test">
+            <div class="test-shell glass-panel test-card">
+                <div class="test-top">
+                    <div>
+                            <p class="screen-kicker">Pregunta <span id="progressTextInline">1</span> de <span id="progressTotalInline">40</span></p>
+                    <div class="test-exit">
+                        <button class="secondary-button ghost-button" data-action="confirm-exit" aria-label="Salir de la evaluación">Salir</button>
+                    </div>
+                </div>
+
+                <div class="progress-meta" aria-label="Progreso global" role="progressbar" aria-valuemin="1" aria-valuemax="40" aria-valuenow="1">
+                    <div class="progress-track" aria-hidden="true">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="question-copy" id="questionHint">Selecciona la opción que mejor describe tu reacción.</div>
+                <div class="question-card" id="questionBlock"></div>
+
+                <div class="test-actions">
+                    <button class="secondary-button" id="btnPrev" data-action="prev-question">Anterior</button>
+                    <button class="primary-button primary-button-right" id="btnNext" data-action="next-question">Siguiente</button>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="screen-results">
+        <section class="screen screen-results">
+            <div class="results-shell glass-panel results-card">
+                <div class="results-header">
+                    <img src="img/NTEC_05_logo_nexus_04.png" alt="Nexus icon" class="nexus-icon results-icon">
+                    <div>
+                        <p class="screen-kicker">Resultado</p>
+                        <h2>Dimension principal: <span id="res-profile-name">Dimension</span></h2>
+                        <p class="profile-classification" id="res-classification">Clasificación</p>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <section class="summary-panel glass-panel">
+                        <div class="profile-headline">
+                            <div class="profile-icon" id="res-profile-icon">⚖️</div>
+                            <div>
+                                <p class="screen-kicker">Principal</p>
+                                <h3 id="res-profile-name-duplicate">Dimension principal</h3>
+                            </div>
+                        </div>
+                        <p class="profile-summary" id="res-profile-description">Tu interpretación estratégica aparecerá aquí.</p>
+                        <div class="result-badges">
+                            <span class="result-pill" id="res-classification-desc">Nivel estratégico avanzado</span>
+                            <span class="result-pill">Índice global <strong id="res-global-index">00</strong>/100</span>
+                        </div>
+                    </section>
+
+                    <section class="insight-card radar-panel glass-panel">
+                        <div class="section-heading">
+                            <div>
+                                <p class="screen-kicker">Mapa de rendimiento</p>
+                                <h3>Radar de Dimensiones</h3>
+                            </div>
+                        </div>
+                        <div class="radar-chart-shell">
+                            <div class="radar-legend" id="radarLegend" aria-label="Leyenda del radar"></div>
+                            <div class="radar-canvas-wrapper">
+                                <canvas id="radarChart" width="620" height="360" class="radar-chart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="insight-grid">
+                    <article class="glass-panel insight-card">
+                        <div class="section-heading">
+                            <div>
+                                <p class="screen-kicker">Interpretación</p>
+                                <h3>Narrativa</h3>
+                            </div>
+                        </div>
+                        <p class="interpretation-text" id="interpretationText">Tu lectura estratégica aparecerá aquí.</p>
+                    </article>
+
+                    <article class="glass-panel insight-card">
+                        <div class="section-heading">
+                            <div>
+                                <p class="screen-kicker">Fortalezas</p>
+                                <h3>Habilidades destacadas</h3>
+                            </div>
+                        </div>
+                        <div id="strengthsList" class="strength-list"></div>
+                    </article>
+
+                    <article class="glass-panel insight-card">
+                        <div class="section-heading">
+                            <div>
+                                <p class="screen-kicker">Aptitudes</p>
+                                <h3>Soft skills</h3>
+                            </div>
+                        </div>
+                        <div id="softskillsList" class="skill-list"></div>
+                    </article>
+
+                    <article class="glass-panel insight-card wide">
+                        <div class="section-heading">
+                            <div>
+                                <p class="screen-kicker">Enfoques</p>
+                                <h3>Percentiles de comportamiento</h3>
+                            </div>
+                        </div>
+                        <div id="percentilesGrid" class="percentile-grid"></div>
+                    </article>
+                </section>
+
+                <section class="action-row">
+                    <div class="action-copy">
+                        <p class="screen-kicker">Acciones</p>
+                        <h3>Exporta, comparte o continúa con el plan.</h3>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="secondary-button" data-action="download-pdf">Descargar PDF</button>
+                        <button class="secondary-button" data-action="copy-cv">Copiar habilidades</button>
+                        <button class="secondary-button linkedin-button" data-action="apply-linkedin" title="Abrir LinkedIn" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5ZM.25 24h4.5V7.5h-4.5V24zM8.75 7.5h4.32v2.25h.06c.6-1.14 2.06-2.35 4.24-2.35 4.54 0 5.38 2.99 5.38 6.87V24h-4.5v-7.5c0-1.79-.03-4.09-2.5-4.09-2.5 0-2.88 1.95-2.88 3.97V24h-4.5V7.5z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </button>
+                        <button class="primary-button" data-action="get-recommendations">Ver recomendaciones</button>
+                    </div>
+                </section>
+
+                <div class="footer-actions">
+                    <div class="button-group">
+                        <button class="primary-button" data-action="prev-question">Anterior</button>
+                        <button class="primary-button primary-button-right" data-action="finish">Siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="screen-closure">
+        <section class="screen screen-closure">
+            <div class="closure-shell glass-panel">
+                <div class="closure-copy">
+                    <p class="screen-kicker">Siguiente paso</p>
+                    <h2>Tu ruta de mejora ya está lista</h2>
+                    <p class="intro-summary">Gracias por completar el diagnóstico. La Dimension sugiere un enfoque equilibrado entre empatía, claridad y ejecución.</p>
+                </div>
+
+                <div class="closure-grid">
+                    <article class="info-card">
+                        <div class="info-card-top">
+                            <div class="card-icon">↗</div>
+                            <h3>Mentoría relacional</h3>
+                        </div>
+                        <p>Practica respuestas más calmadas y estratégicas en escenarios de alto conflicto.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card-top">
+                            <div class="card-icon">◌</div>
+                            <h3>Comunicación consciente</h3>
+                        </div>
+                        <p>Convierte tensión en acuerdos con lenguaje más claro y seguro.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card-top">
+                            <div class="card-icon">🏁</div>
+                            <h3>Acción inmediata</h3>
+                        </div>
+                        <p>Define un plan corto con pasos concretos para tu próxima interacción clave.</p>
+                    </article>
+                </div>
+
+                <div class="footer-actions">
+                    <p class="tiny-copy">Puedes reiniciar el diagnóstico o volver al inicio cuando quieras.</p>
+                    <div class="button-group">
+                        <button class="primary-button" data-action="go-results">Ver resultados</button>
+                        <button class="primary-button primary-button-right" data-action="finish">Inicio</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="modal-confirm">
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-card glass-panel" role="dialog" aria-modal="true">
+                <p class="screen-kicker">Salir del diagnóstico</p>
+                <h3>¿Quieres reiniciar la evaluación?</h3>
+                <p>El progreso actual se perderá si vuelves al inicio.</p>
+                <div class="modal-actions">
+                    <button class="secondary-button" data-action="modal-cancel">Cancelar</button>
+                    <button class="primary-button" data-action="modal-confirm">Reiniciar</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/utils.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

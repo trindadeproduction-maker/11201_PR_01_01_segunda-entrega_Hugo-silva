@@ -1,0 +1,340 @@
+[
+  {
+    "id": 1,
+    "question": "Cuando alguien desacuerda contigo fuertemente, ¿qué haces?",
+    "type": "multiple",
+    "options": {
+      "A": "Defiendo mi postura directamente",
+      "B": "Intento entender ambas perspectivas",
+      "C": "Prefiero evitar tensión innecesaria",
+      "D": "Busco una solución intermedia"
+    }
+  },
+  {
+    "id": 2,
+    "question": "Cuando surge conflicto en un equipo, ¿cuál es tu reacción natural?",
+    "type": "scale",
+    "scaleLabels": ["Evito involucrarme totalmente", "Me incomoda bastante", "Depende del contexto", "Intento ayudar", "Suelo intervenir activamente"]
+  },
+  {
+    "id": 3,
+    "question": "¿Qué suele molestarte más en una situación de conflicto?",
+    "type": "multiple",
+    "options": {
+      "A": "La injusticia",
+      "B": "La agresividad innecesaria",
+      "C": "La falta de cooperación",
+      "D": "La tensión prolongada"
+    }
+  },
+  {
+    "id": 4,
+    "question": "Cuando alguien eleva el tono contigo, ¿cómo respondes?",
+    "type": "multiple",
+    "options": {
+      "A": "Respondo directamente",
+      "B": "Intento mantener calma",
+      "C": "Analizo qué ocurre realmente",
+      "D": "Prefiero retirarme"
+    }
+  },
+  {
+    "id": 5,
+    "question": "Tu relación con el conflicto normalmente es...",
+    "type": "scale",
+    "scaleLabels": ["Lo evito constantemente", "Me genera mucha incomodidad", "Depende del tipo", "Lo gestiono razonablemente", "Puedo enfrentarlo sin problema"]
+  },
+  {
+    "id": 6,
+    "question": "¿Qué describe mejor tu aproximación a los conflictos?",
+    "type": "multiple",
+    "options": {
+      "A": "Prefiero resolver rápido aunque exista tensión",
+      "B": "Busco preservar relaciones",
+      "C": "Intento equilibrar personas y objetivos",
+      "D": "Evito confrontaciones innecesarias"
+    }
+  },
+  {
+    "id": 7,
+    "question": "Durante discusiones importantes, ¿cómo te comunicas?",
+    "type": "multiple",
+    "options": {
+      "A": "Voy directo al punto",
+      "B": "Intento escuchar activamente",
+      "C": "Mido mucho mis palabras",
+      "D": "Prefiero mantener calma antes que confrontar"
+    }
+  },
+  {
+    "id": 8,
+    "question": "Cuando alguien te critica, ¿cómo reaccionas?",
+    "type": "scale",
+    "scaleLabels": ["Reacciono emocionalmente", "Me afecta bastante", "Depende del contexto", "Intento analizarlo", "Mantengo bastante objetividad"]
+  },
+  {
+    "id": 9,
+    "question": "Cuando una conversación se vuelve incómoda, ¿qué haces?",
+    "type": "multiple",
+    "options": {
+      "A": "Intento resolverla rápidamente",
+      "B": "Busco bajar tensión",
+      "C": "Escucho antes de responder",
+      "D": "Prefiero terminar la conversación"
+    }
+  },
+  {
+    "id": 10,
+    "question": "¿Qué valoras más en desacuerdos o conflictos?",
+    "type": "multiple",
+    "options": {
+      "A": "Honestidad directa",
+      "B": "Respeto mutuo",
+      "C": "Encontrar soluciones",
+      "D": "Evitar daño emocional"
+    }
+  },
+  {
+    "id": 11,
+    "question": "Cuando alguien insiste demasiado en un tema, ¿cuál es tu tendencia?",
+    "type": "scale",
+    "scaleLabels": ["Cedo rápidamente", "Me incomoda confrontar", "Depende del contexto", "Mantengo postura razonablemente", "Defiendo mi posición firmemente"]
+  },
+  {
+    "id": 12,
+    "question": "¿Qué describe mejor tu comunicación bajo tensión?",
+    "type": "multiple",
+    "options": {
+      "A": "Directa",
+      "B": "Diplomática",
+      "C": "Analítica",
+      "D": "Protectora"
+    }
+  },
+  {
+    "id": 13,
+    "question": "Cuando dos personas no logran ponerse de acuerdo, ¿qué haces?",
+    "type": "multiple",
+    "options": {
+      "A": "Intento mediar",
+      "B": "Busco solución objetiva",
+      "C": "Intento reducir tensión",
+      "D": "Prefiero que lo resuelvan ellos"
+    }
+  },
+  {
+    "id": 14,
+    "question": "Cuando negocias o trabajas en desacuerdos, ¿qué tan cómodo te sientes?",
+    "type": "scale",
+    "scaleLabels": ["Evito negociar", "Me cuesta bastante", "Depende del contexto", "Negocio razonablemente", "Me siento cómodo negociando"]
+  },
+  {
+    "id": 15,
+    "question": "Cuando una persona bloquea un proyecto importante, ¿cómo actúas?",
+    "type": "multiple",
+    "options": {
+      "A": "La confronto directamente",
+      "B": "Intento entender motivaciones",
+      "C": "Busco consenso grupal",
+      "D": "Espero que la situación cambie"
+    }
+  },
+  {
+    "id": 16,
+    "question": "¿Qué suele ser más importante para ti en situaciones de conflicto?",
+    "type": "multiple",
+    "options": {
+      "A": "Lograr resultados",
+      "B": "Mantener relaciones",
+      "C": "Encontrar equilibrio",
+      "D": "Evitar desgaste emocional"
+    }
+  },
+  {
+    "id": 17,
+    "question": "Cuando alguien actúa injustamente, ¿cuál es tu respuesta típica?",
+    "type": "scale",
+    "scaleLabels": ["Evito intervenir", "Me afecta pero no actúo", "Depende del impacto", "Intento actuar razonablemente", "Intervengo inmediatamente"]
+  },
+  {
+    "id": 18,
+    "question": "¿Cuál es tu estilo predominante en conflictos?",
+    "type": "multiple",
+    "options": {
+      "A": "Tiendo a confrontar",
+      "B": "Intento mediar",
+      "C": "Busco colaboración",
+      "D": "Prefiero evitar conflicto"
+    }
+  },
+  {
+    "id": 19,
+    "question": "Cuando una discusión se intensifica emocionalmente, ¿cómo reaccionas?",
+    "type": "multiple",
+    "options": {
+      "A": "Mantengo control emocional",
+      "B": "Me altero parcialmente",
+      "C": "Intento reducir tensión",
+      "D": "Necesito alejarme"
+    }
+  },
+  {
+    "id": 20,
+    "question": "Bajo presión interpersonal o social, ¿qué tan bien mantienes la calma?",
+    "type": "scale",
+    "scaleLabels": ["Pierdo control fácilmente", "Me afecta bastante", "Depende de la situación", "Mantengo estabilidad razonable", "Gestiono muy bien tensión social"]
+  },
+  {
+    "id": 21,
+    "question": "Cuando alguien te decepciona o falla, ¿cómo reaccionas?",
+    "type": "multiple",
+    "options": {
+      "A": "Lo enfrento rápidamente",
+      "B": "Reflexiono antes de actuar",
+      "C": "Intento comprender contexto",
+      "D": "Prefiero distanciarme"
+    }
+  },
+  {
+    "id": 22,
+    "question": "¿Qué es lo que más te afecta emocionalmente en conflictos?",
+    "type": "multiple",
+    "options": {
+      "A": "La injusticia",
+      "B": "El rechazo interpersonal",
+      "C": "La agresividad",
+      "D": "La ruptura de armonía"
+    }
+  },
+  {
+    "id": 23,
+    "question": "Cuando un equipo entra en conflicto, ¿cuál es tu rol natural?",
+    "type": "multiple",
+    "options": {
+      "A": "Asumo liderazgo rápidamente",
+      "B": "Intento coordinar diálogo",
+      "C": "Analizo causas",
+      "D": "Espero que se estabilice"
+    }
+  },
+  {
+    "id": 24,
+    "question": "Cuando otras personas dudan o están inseguras, ¿cuál es tu respuesta?",
+    "type": "scale",
+    "scaleLabels": ["Evito decidir", "Me cuesta intervenir", "Depende del contexto", "Intento ayudar", "Tomo control naturalmente"]
+  },
+  {
+    "id": 25,
+    "question": "Cuando debes tomar decisiones difíciles que afectarán a otros, ¿qué prioriza?",
+    "type": "multiple",
+    "options": {
+      "A": "Priorizo resultados",
+      "B": "Considero impacto emocional",
+      "C": "Busco equilibrio",
+      "D": "Intento minimizar tensión"
+    }
+  },
+  {
+    "id": 26,
+    "question": "¿Qué describe mejor tu estilo de liderazgo en conflictos?",
+    "type": "multiple",
+    "options": {
+      "A": "Directo",
+      "B": "Colaborativo",
+      "C": "Mediador",
+      "D": "Flexible"
+    }
+  },
+  {
+    "id": 27,
+    "question": "Escenario: Dos personas del equipo dejan de hablarse.",
+    "type": "scenario",
+    "options": {
+      "A": "Intervengo rápidamente",
+      "B": "Intento mediar",
+      "C": "Analizo origen del problema",
+      "D": "Espero que lo resuelvan"
+    }
+  },
+  {
+    "id": 28,
+    "question": "Escenario: Un compañero critica duramente tu trabajo en público.",
+    "type": "scenario",
+    "options": {
+      "A": "Respondo directamente",
+      "B": "Mantengo calma y hablo después",
+      "C": "Intento entender motivación",
+      "D": "Evito escalar conflicto"
+    }
+  },
+  {
+    "id": 29,
+    "question": "Escenario: Tu equipo está dividido en dos posturas opuestas.",
+    "type": "scenario",
+    "options": {
+      "A": "Tomo decisión rápidamente",
+      "B": "Intento unir perspectivas",
+      "C": "Busco consenso",
+      "D": "Intento reducir tensión general"
+    }
+  },
+  {
+    "id": 30,
+    "question": "Escenario: Debes negociar recursos limitados entre equipos.",
+    "type": "scenario",
+    "options": {
+      "A": "Defiendo fuertemente mi posición",
+      "B": "Busco equilibrio justo",
+      "C": "Intento colaborar",
+      "D": "Prefiero evitar confrontación directa"
+    }
+  },
+  {
+    "id": 31,
+    "question": "Puedo enfrentar conflictos directamente sin demasiada incomodidad.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": 32,
+    "question": "Prefiero evitar confrontaciones siempre que sea posible.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": 33,
+    "question": "Intento comprender ambas partes antes de actuar en un conflicto.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": 34,
+    "question": "Suelo priorizar defender mi postura rápidamente.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": 35,
+    "question": "Busco soluciones donde todos ganen en un conflicto.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": 36,
+    "question": "Normalmente priorizo resultados antes que consenso.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": 37,
+    "question": "La tensión interpersonal me desgasta bastante.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": 38,
+    "question": "Puedo gestionar tensión social durante mucho tiempo.",
+    "type": "scale",
+    "scaleLabels": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  }
+]

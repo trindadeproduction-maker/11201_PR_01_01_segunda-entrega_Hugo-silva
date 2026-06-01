@@ -1,0 +1,62 @@
+{
+  "mediador": {
+    "interpretation": "Buscas equilibrio entre objetivos e interpersonal",
+    "detailedInterpretation": "Tu Dimension como Mediador Estratégico indica una capacidad excepcional para navegar conflictos complejos. Combinás comprensión empática con orientación práctica a soluciones. Sos especialmente efectivo en contextos que requieren negociación, coordinación transversal y desarrollo de consenso. Tu fortaleza radica en mantener relaciones mientras logras resultados.",
+    "strengths": [
+      { "title": "Mediación Estratégica", "description": "Excelente capacidad para encontrar puntos comunes entre perspectivas opuestas" },
+      { "title": "Regulación Emocional", "description": "Mantenés calma y claridad incluso bajo presión interpersonal intensa" },
+      { "title": "Negociación Efectiva", "description": "Habilidad para llegar a acuerdos que satisfacen múltiples partes" }
+    ],
+    "softSkills": ["Liderazgo colaborativo", "Mediación", "Negociación", "Empatía", "Comunicación efectiva", "Resolución de conflictos"]
+  },
+  "colaborativo": {
+    "interpretation": "Buscas soluciones conjuntas y consenso de equipo",
+    "detailedInterpretation": "Tu Dimension Colaborativo destaca tu orientación hacia la cooperación, sinergia y construcción conjunta de soluciones. Sos alguien que ve el conflicto como oportunidad para fortalecer lazos y crear algo mejor juntos. Excelente en equipos innovadores, proyectos complejos y contextos que requieren creatividad colectiva.",
+    "strengths": [
+      { "title": "Pensamiento Colectivo", "description": "Integrás perspectivas diversas en soluciones integradoras" },
+      { "title": "Creatividad Cooperativa", "description": "Generás ideas innovadoras a través del diálogo y la sinergia" },
+      { "title": "Confianza Relacional", "description": "Construís ambientes de seguridad donde otros comparten genuinamente" }
+    ],
+    "softSkills": ["Trabajo en equipo", "Colaboración", "Creatividad", "Comunicación asertiva", "Inteligencia emocional", "Pensamiento colectivo"]
+  },
+  "conciliador": {
+    "interpretation": "Priorizas armonía y el bienestar emocional de otros",
+    "detailedInterpretation": "Tu Dimension Conciliador refleja una orientación profunda hacia la preservación de relaciones, empatía genuina y armonía interpersonal. Sos especialmente valioso en contextos donde la confianza y la seguridad psicológica son críticas. Tu capacidad para comprender emociones subyacentes te posiciona como un puente entre personas.",
+    "strengths": [
+      { "title": "Empatía Profunda", "description": "Comprendés genuinamente las emociones y necesidades de otros" },
+      { "title": "Preservación de Relaciones", "description": "Priorizás la continuidad y calidad de los vínculos humanos" },
+      { "title": "Escucha Activa", "description": "Te importa realmente entender la perspectiva del otro" }
+    ],
+    "softSkills": ["Empatía", "Escucha activa", "Inteligencia emocional", "Cuidado relacional", "Diplomacia", "Apoyo emocional"]
+  },
+  "dominante": {
+    "interpretation": "Tomás control y confrontás directamente para lograr objetivos",
+    "detailedInterpretation": "Tu Dimension Dominante indica liderazgo decidido, orientación clara a resultados y capacidad para confrontar desacuerdos directamente. Sos efectivo en situaciones que requieren decisión rápida, autoridad clara y dirección firme. Tu fortaleza está en tu claridad de propósito y tu disposición a tomar riesgos interpersonales.",
+    "strengths": [
+      { "title": "Liderazgo Decidido", "description": "Tomás decisiones rápidas y asumís responsabilidad por ellas" },
+      { "title": "Confrontación Constructiva", "description": "Abordás desacuerdos directamente sin evitar tensión necesaria" },
+      { "title": "Orientación a Objetivos", "description": "Mantenés el foco en resultados concretos y plazos claros" }
+    ],
+    "softSkills": ["Liderazgo ejecutivo", "Toma de decisiones", "Visión estratégica", "Comunicación directa", "Determinación", "Responsabilidad"]
+  },
+  "competitivo": {
+    "interpretation": "Priorizas resultados y victoria en situaciones de desacuerdo",
+    "detailedInterpretation": "Tu Dimension Competitivo refleja un enfoque orientado a ganar, lograr objetivos y prevalecer en situaciones de desacuerdo. Sos valioso en contextos competitivos, de presión alta y donde resultados inmediatos son críticos. Tu capacidad de confrontación te posiciona para liderazgo en crisis.",
+    "strengths": [
+      { "title": "Orientación a Resultados", "description": "Mantenés el foco en metas concretas y medibles" },
+      { "title": "Resiliencia Competitiva", "description": "Te motivá el desafío y la superación de obstáculos" },
+      { "title": "Rapidez Decisoria", "description": "Actuás con velocidad cuando la situación lo requiere" }
+    ],
+    "softSkills": ["Competitividad saludable", "Orientación a metas", "Resiliencia", "Rapidez", "Motivación interna", "Superación"]
+  },
+  "evitativo": {
+    "interpretation": "Reducís confrontación y priorizas evitar tensión interpersonal",
+    "detailedInterpretation": "Tu Dimension Evitativo indica una tendencia a reducir confrontación directa y priorizar la evitación de tensión. Esto puede ser una fortaleza en contextos que requieren diplomacia discreta. Es importante equilibrar esto con la capacidad de confrontación constructiva cuando sea necesario.",
+    "strengths": [
+      { "title": "Diplomacia Discreta", "description": "Abordás temas delicados con cuidado y sensibilidad" },
+      { "title": "Paz Interpersonal", "description": "Priorizás mantener ambientes sin tensión excesiva" },
+      { "title": "Reflexión Antes de Actuar", "description": "Tomás tiempo para pensar antes de confrontar" }
+    ],
+    "softSkills": ["Diplomacia", "Reflexión", "Prudencia", "Cuidado", "Cautela", "Pensamiento reflexivo"]
+  }
+}
