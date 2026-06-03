@@ -6,10 +6,14 @@ class ConflictSyncApp {
         this.answers = {};
         this.questionTimings = {};
         this.questionStartTimestamp = null;
+        this.quickResponseBlocked = {};
+        this.minResponseMs = 2000;
+        this.demographics = {};
         this.results = null;
         this.questions = [];
         this.profiles = {};
         this.scoring = {};
+        this.scaleResizeHandler = null;
 
         this.init();
     }
@@ -17,8 +21,17 @@ class ConflictSyncApp {
     async init() {
         await this.loadData();
         this.setupEventListeners();
-        
-        this.goScreen('landing');
+        // Respect location.hash for deep linking (e.g. #welcome, #conflictsync)
+        const initial = (window.location.hash && window.location.hash.replace('#', '')) || 'landing';
+        // Ensure known screen
+        const known = document.getElementById(`screen-${initial}`) ? initial : 'landing';
+        this.goScreen(known);
+
+        // Handle back/forward navigation
+        window.addEventListener('hashchange', () => {
+            const screen = (window.location.hash && window.location.hash.replace('#', '')) || 'landing';
+            if (screen !== this.currentScreen) this.goScreen(screen);
+        });
     }
 
     async loadData() {
@@ -112,6 +125,8 @@ class ConflictSyncApp {
             'go-landing': () => this.goScreen('landing'),
             'go-intro': () => this.goScreen('intro'),
             'go-benefits': () => this.goScreen('benefits'),
+            'go-conflictsync': () => this.goScreen('conflictsync'),
+            'go-welcome': () => this.goScreen('welcome'),
             'start-test': () => this.startTest(),
             'next-question': () => this.nextQuestion(),
             'prev-question': () => this.prevQuestion(),
@@ -121,26 +136,69 @@ class ConflictSyncApp {
             'download-pdf': () => this.downloadPDF(),
             'copy-cv': () => this.copyCVSkills(),
             'apply-linkedin': () => this.openLinkedIn(),
-            'get-recommendations': () => this.goScreen('closure'),
+            'get-recommendations': () => this.goScreen('demographics'),
             'go-results': () => this.goScreen('results'),
+            'skip-demographics': () => this.skipDemographics(),
+            'submit-demographics': () => this.submitDemographics(),
+            'go-comparative': () => this.goScreen('comparative'),
+            'refresh-comparative': () => this.renderComparativeChart(),
+            'export-comparative': () => this.exportComparativeData(),
+            'export-json': () => Analytics.exportAsJSON(),
             'finish': () => this.goScreen('landing')
         };
 
         if (actions[action]) {
             actions[action]();
+            // reflect navigation in URL hash when screen changed (use Ui helper if available)
+            if (typeof Ui !== 'undefined' && Ui && typeof Ui.setHash === 'function') {
+                Ui.setHash(this.currentScreen);
+            } else {
+                try { if (this.currentScreen) window.location.hash = `#${this.currentScreen}`; } catch (e) {}
+            }
         }
     }
 
     goScreen(screen) {
         const app = document.getElementById('app');
-        app.innerHTML = '';
+
+        if (this.scaleResizeHandler) {
+            window.removeEventListener('resize', this.scaleResizeHandler);
+            this.scaleResizeHandler = null;
+        }
+
+        // graceful transition: render new template inside #app and animate entrance
+        const template = document.getElementById(`screen-${screen}`);
+        if (!template) return;
 
         this.currentScreen = screen;
 
-        const template = document.getElementById(`screen-${screen}`);
-        if (template) {
-            const clone = template.content.cloneNode(true);
-            app.appendChild(clone);
+        // clear existing content with a small fade (if present)
+        const existing = app.firstElementChild;
+        if (existing) {
+            existing.classList.add('screen-exit');
+            // remove after animation
+            setTimeout(() => { if (existing && existing.parentNode === app) existing.remove(); }, 220);
+        }
+
+        const clone = template.content.cloneNode(true);
+        app.appendChild(clone);
+
+        // animate entrance
+        const newScreen = app.querySelector('.screen');
+        if (newScreen) {
+            newScreen.classList.add('screen-enter');
+            // force layout then remove class to trigger CSS transition
+            requestAnimationFrame(() => requestAnimationFrame(() => newScreen.classList.remove('screen-enter')));
+            // focus first meaningful element for accessibility
+            setTimeout(() => {
+                const focusEl = newScreen.querySelector('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                if (focusEl) {
+                    if (!focusEl.hasAttribute('tabindex')) focusEl.setAttribute('tabindex', '-1');
+                    focusEl.style.outline = 'none';
+                    focusEl.style.boxShadow = 'none';
+                    focusEl.focus();
+                }
+            }, 260);
         }
 
         if (screen === 'test') {
@@ -151,6 +209,24 @@ class ConflictSyncApp {
             setTimeout(() => this.renderResults(), 100);
         }
 
+        if (screen === 'comparative') {
+            setTimeout(() => this.renderComparativeChart(), 100);
+        }
+
+        const labels = {
+            landing: 'Pantalla principal cargada.',
+            intro: 'Introducción lista para comenzar.',
+            benefits: 'Beneficios visibles.',
+            test: 'Evaluación iniciada.',
+            results: 'Resultados disponibles.',
+            demographics: 'Formulario demográfico listo.',
+            closure: 'Ruta de cierre lista.'
+        };
+
+        if (typeof Ui !== 'undefined' && Ui && typeof Ui.announce === 'function') {
+            Ui.announce(labels[screen] || 'Pantalla actualizada.');
+        }
+
         window.scrollTo(0, 0);
     }
 
@@ -158,6 +234,7 @@ class ConflictSyncApp {
         this.currentQuestion = 0;
         this.answers = {};
         this.questionTimings = {};
+        this.quickResponseBlocked = {};
         this.questionStartTimestamp = null;
         this.goScreen('test');
     }
@@ -200,7 +277,9 @@ class ConflictSyncApp {
             }
         }
 
-        this.questionStartTimestamp = Date.now();
+        this.questionStartTimestamp = performance.now();
+        this.hideValidationMessage();
+        delete this.quickResponseBlocked[this.currentQuestion];
         this.updateProgress();
         this.updateButtons();
     }
@@ -208,6 +287,10 @@ class ConflictSyncApp {
     renderScaleQuestion(q, container) {
         const wrapper = document.createElement('div');
         wrapper.className = 'scale-container';
+
+        if (this.scaleResizeHandler) {
+            window.removeEventListener('resize', this.scaleResizeHandler);
+        }
 
         const labels = q.scaleLabels || ['Nada parecido', 'Poco parecido', 'Depende', 'Bastante parecido', 'Me representa muchísimo'];
 
@@ -264,7 +347,8 @@ class ConflictSyncApp {
 
         // initial adjust and on resize
         adjustWidths();
-        window.addEventListener('resize', adjustWidths);
+        this.scaleResizeHandler = () => adjustWidths();
+        window.addEventListener('resize', this.scaleResizeHandler);
     }
 
     renderMultipleChoice(q, container) {
@@ -303,22 +387,65 @@ class ConflictSyncApp {
     }
 
     handleAnswer(value) {
+        if (this.isRapidResponse()) {
+            this.quickResponseBlocked[this.currentQuestion] = true;
+            this.showValidationMessage();
+            this.updateButtons();
+            return;
+        }
+
+        delete this.quickResponseBlocked[this.currentQuestion];
         this.answers[this.currentQuestion] = value;
         this.recordQuestionTiming();
         this.updateButtons();
+        if (typeof Ui !== 'undefined' && Ui && typeof Ui.announce === 'function') {
+            Ui.announce('Respuesta registrada. Puedes avanzar cuando quieras.');
+        }
     }
 
     handleScaleAnswer(value) {
+        if (this.isRapidResponse()) {
+            this.quickResponseBlocked[this.currentQuestion] = true;
+            this.showValidationMessage();
+            this.updateButtons();
+            return;
+        }
+
+        delete this.quickResponseBlocked[this.currentQuestion];
         this.answers[this.currentQuestion] = parseInt(value, 10);
         this.recordQuestionTiming();
         this.updateButtons();
+        if (typeof Ui !== 'undefined' && Ui && typeof Ui.announce === 'function') {
+            Ui.announce('Respuesta registrada. Puedes avanzar cuando quieras.');
+        }
+    }
+
+    isRapidResponse() {
+        return this.questionStartTimestamp !== null && (performance.now() - this.questionStartTimestamp) < this.minResponseMs;
+    }
+
+    showValidationMessage() {
+        const el = document.getElementById('questionValidation');
+        if (!el) return;
+
+        el.textContent = 'Please take a moment to read the question before answering.';
+        el.hidden = false;
+        el.setAttribute('aria-live', 'polite');
+    }
+
+    hideValidationMessage() {
+        const el = document.getElementById('questionValidation');
+        if (!el) return;
+
+        el.hidden = true;
+        el.textContent = '';
     }
 
     recordQuestionTiming() {
         if (this.questionStartTimestamp === null) return;
         if (this.questionTimings[this.currentQuestion] !== undefined) return;
 
-        const elapsedMs = Date.now() - this.questionStartTimestamp;
+        const elapsedMs = performance.now() - this.questionStartTimestamp;
         this.questionTimings[this.currentQuestion] = elapsedMs;
     }
 
@@ -361,6 +488,7 @@ class ConflictSyncApp {
         const btnNext = document.getElementById('btnNext');
         const currentAnswer = this.answers[this.currentQuestion];
         const hasAnswer = currentAnswer !== undefined && currentAnswer !== null;
+        const isBlocked = this.quickResponseBlocked[this.currentQuestion] === true;
 
         if (btnPrev) {
             if (this.currentQuestion === 0) {
@@ -373,8 +501,8 @@ class ConflictSyncApp {
         }
 
         if (btnNext) {
-            btnNext.disabled = !hasAnswer;
-            btnNext.setAttribute('aria-disabled', String(!hasAnswer));
+            btnNext.disabled = !hasAnswer || isBlocked;
+            btnNext.setAttribute('aria-disabled', String(!hasAnswer || isBlocked));
             btnNext.textContent = this.currentQuestion === this.questions.length - 1 ? 'Finalizar' : 'Siguiente';
         }
     }
@@ -387,6 +515,69 @@ class ConflictSyncApp {
     calculateResults() {
         this.results = Scoring.calculate(this.answers, this.questions, this.scoring, this.profiles);
         this.results.questionTimings = { ...this.questionTimings };
+        
+        // Store result with demographics
+        Analytics.storeResult(this.results, this.demographics);
+    }
+
+    skipDemographics() {
+        this.demographics = { age: '', gender: '', country: '', customField: '' };
+        Analytics.storeResult(this.results, this.demographics);
+        this.goScreen('closure');
+    }
+
+    submitDemographics() {
+        const form = document.getElementById('demographicsForm');
+        if (!form) {
+            this.skipDemographics();
+            return;
+        }
+
+        const formData = new FormData(form);
+        this.demographics = {
+            age: formData.get('age') || '',
+            gender: formData.get('gender') || '',
+            country: formData.get('country') || '',
+            customField: formData.get('custom') || ''
+        };
+
+        Analytics.storeResult(this.results, this.demographics);
+        this.goScreen('closure');
+    }
+
+    renderComparativeChart() {
+        const canvas = document.getElementById('comparativeRadar');
+        if (!canvas) return;
+
+        const groupByField = document.getElementById('groupBySelect')?.value || 'country';
+        const comparative = Analytics.prepareComparativeData(groupByField);
+
+        if (Object.keys(comparative).length === 0) {
+            alert('No hay suficientes datos para realizar comparación.');
+            return;
+        }
+
+        const options = {
+            maxValue: 100,
+            seriesColors: [
+                '#0E5BA8', '#10B981', '#F59E0B', '#EC4899', '#EF4444', '#8B5CF6',
+                '#06B6D4', '#84CC16', '#F97316', '#D946EF', '#14B8A6', '#3B82F6'
+            ]
+        };
+
+        ChartBuilder.comparativeRadarChart(canvas, comparative, options);
+
+        // Update stats
+        const stats = Analytics.getSummaryStats();
+        const statField = groupByField === 'age' ? 'byAge' : groupByField === 'gender' ? 'byGender' : 'byCountry';
+        document.getElementById('statTotal').textContent = stats.totalResults;
+        document.getElementById('statGroups').textContent = stats[statField];
+        document.getElementById('statLastUpdate').textContent = 'Hoy';
+    }
+
+    exportComparativeData() {
+        const groupByField = document.getElementById('groupBySelect')?.value || 'country';
+        Analytics.exportComparativeAsCSV(groupByField);
     }
 
     renderResults() {

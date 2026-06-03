@@ -44,14 +44,12 @@ conflictsync-nexus-2026/
 ```bash
 git clone <repository>
 cd conflictsync-nexus-2026
+```
 
-
-2. Ejecutar localmente
-Opción A: Con Python
-
-Opción B: Con Node.js (http-server)
-
-Opción C: Live Server en VS Code
+### 2. Ejecutar localmente
+- Opción A: abrir `index.html` directamente en el navegador
+- Opción B: usar Node.js con `npx http-server -p 8000`
+- Opción C: usar la extensión Live Server de VS Code
 
 
 Instalar extensión "Live Server"

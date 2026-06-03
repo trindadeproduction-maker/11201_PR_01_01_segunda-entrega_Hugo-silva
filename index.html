@@ -21,6 +21,74 @@
 
     <main id="app" class="app-container"></main>
 
+    <!-- Welcome / Splash screen -->
+    <template id="screen-welcome">
+        <section class="screen screen-welcome" role="region" aria-labelledby="welcome-title">
+            <div class="welcome-hero glass-panel">
+                <div class="welcome-content">
+                    <div class="hero-logo">
+                        <img src="img/NTEC_05_logo_nexus_04.png" alt="Nexus" style="width:56px;height:56px;">
+                    </div>
+
+                    <h1 id="welcome-title" class="hero-title">INTRODUCCIÓN A NEXUS 2026</h1>
+
+                    <p class="hero-description">Nexus 2026 es una plataforma de Talent Intelligence diseñada para ayudar a personas, recruiters, headhunters y organizaciones a comprender el potencial profesional desde una perspectiva multidimensional.</p>
+
+                    <p class="hero-description">A diferencia de los sistemas tradicionales centrados únicamente en experiencia, formación o competencias técnicas, Nexus 2026 analiza motivaciones, valores, personalidad, cognición, aprendizaje, comportamiento y dinámicas relacionales.</p>
+
+                    <p class="hero-description">Dentro de este ecosistema, <strong>ConflictSync</strong> constituye el módulo especializado en la gestión de conflictos y dinámica interpersonal.</p>
+
+                    <div class="hero-actions">
+                        <button class="primary-button welcome-cta" data-action="go-conflictsync">¿QUÉ ES CONFLICTSYNC?</button>
+                        <button class="secondary-button" data-action="go-landing" style="margin-left:12px;">Entrar a Nexus</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ConflictSync dedicated page -->
+    <template id="screen-conflictsync">
+        <section class="screen screen-conflictsync" role="region" aria-labelledby="conflict-title">
+            <div class="conflict-shell glass-panel">
+                <div class="conflict-header">
+                    <h2 id="conflict-title" class="hero-title">ConflictSync</h2>
+                    <p class="hero-description">ConflictSync es un sistema avanzado de evaluación diseñado para identificar cómo una persona responde ante:</p>
+                </div>
+
+                <ul class="conflict-list">
+                    <li>Desacuerdos</li>
+                    <li>Tensiones interpersonales</li>
+                    <li>Negociaciones</li>
+                    <li>Situaciones de presión social</li>
+                    <li>Conflictos organizacionales</li>
+                    <li>Diferencias de intereses</li>
+                    <li>Confrontaciones directas</li>
+                    <li>Procesos de mediación</li>
+                </ul>
+
+                <p class="hero-description">Su objetivo no es determinar quién tiene razón o quién se comporta mejor.</p>
+                <p class="hero-description">Su propósito es comprender:</p>
+
+                <ul class="conflict-list">
+                    <li>Cómo gestiona una persona los conflictos</li>
+                    <li>Cómo regula emociones bajo presión</li>
+                    <li>Cómo negocia intereses contrapuestos</li>
+                    <li>Cómo protege relaciones</li>
+                    <li>Cómo ejerce influencia</li>
+                    <li>Cómo reacciona ante la confrontación</li>
+                </ul>
+
+                <div class="footer-actions">
+                    <div class="button-group">
+                        <button class="secondary-button" data-action="go-welcome">Volver</button>
+                        <button class="primary-button" data-action="go-landing">Ir a la página principal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
     <template id="screen-landing">
         <section class="screen screen-landing">
             <div class="landing-hero glass-panel landing-card">
@@ -33,7 +101,10 @@
                     <p class="landing-subtitle">Evaluación Conductual, Emocional y Estratégica para Empresas, Leadership y HRTech</p>
 
                     <div class="hero-actions">
-                        <button class="primary-button" data-action="go-intro">Comenzar evaluación</button>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                            <button class="secondary-button" data-action="go-welcome">INTRODUCCIÓN A NEXUS 2026</button>
+                            <button class="primary-button" data-action="go-intro">Comenzar evaluación</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -180,7 +251,7 @@
 
                 <div class="test-actions">
                     <button class="secondary-button" id="btnPrev" data-action="prev-question">Anterior</button>
-                    <button class="primary-button primary-button-right" id="btnNext" data-action="next-question">Siguiente</button>
+                    <button class="primary-button" id="btnNext" data-action="next-question">Siguiente</button>
                 </div>
             </div>
         </section>
@@ -346,6 +417,113 @@
         </section>
     </template>
 
+    <template id="screen-demographics">
+        <section class="screen screen-demographics">
+            <div class="demographics-shell glass-panel">
+                <div class="demo-header">
+                    <p class="screen-kicker">Información demográfica</p>
+                    <h2>Para mejorar el análisis comparativo</h2>
+                    <p class="intro-summary">Estos datos nos ayudan a comparar estilos de conflicto según contextos. Son opcionales.</p>
+                </div>
+
+                <form id="demographicsForm" class="demographics-form">
+                    <div class="form-group">
+                        <label for="ageInput">Rango de edad (opcional)</label>
+                        <select id="ageInput" name="age" class="form-control">
+                            <option value="">Prefiero no responder</option>
+                            <option value="18-25">18-25 años</option>
+                            <option value="26-35">26-35 años</option>
+                            <option value="36-45">36-45 años</option>
+                            <option value="46-55">46-55 años</option>
+                            <option value="56+">56+ años</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genderInput">Género (opcional)</label>
+                        <select id="genderInput" name="gender" class="form-control">
+                            <option value="">Prefiero no responder</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="No binario">No binario</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="countryInput">País (opcional)</label>
+                        <input type="text" id="countryInput" name="country" class="form-control" placeholder="Ej: Argentina, España, México...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customInput">Contexto o empresa (opcional)</label>
+                        <input type="text" id="customInput" name="custom" class="form-control" placeholder="Ej: Startup, ONG, Corporativo...">
+                    </div>
+                </form>
+
+                <div class="footer-actions">
+                    <p class="tiny-copy">Todos los campos son opcionales y anónimos</p>
+                    <div class="button-group">
+                        <button class="secondary-button" data-action="skip-demographics">Omitir</button>
+                        <button class="primary-button primary-button-right" data-action="submit-demographics">Continuar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="screen-comparative">
+        <section class="screen screen-comparative">
+            <div class="comparative-shell glass-panel">
+                <div class="comparative-header">
+                    <p class="screen-kicker">Análisis comparativo</p>
+                    <h2>Comparar grupos por demografía</h2>
+                    <p class="intro-summary">Visualiza cómo varían los estilos de conflicto según edad, género, país y más.</p>
+                </div>
+
+                <div class="controls-row">
+                    <div class="control-group">
+                        <label for="groupBySelect">Agrupar por:</label>
+                        <select id="groupBySelect" class="form-control" style="max-width: 200px;">
+                            <option value="country">País</option>
+                            <option value="gender">Género</option>
+                            <option value="age">Edad</option>
+                            <option value="customField">Contexto</option>
+                        </select>
+                    </div>
+                    <button class="secondary-button" data-action="refresh-comparative">Actualizar</button>
+                    <button class="secondary-button" data-action="export-comparative">Exportar CSV</button>
+                </div>
+
+                <div class="comparative-canvas-wrapper">
+                    <canvas id="comparativeRadar" width="900" height="500" class="comparative-chart"></canvas>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <p class="stat-label">Resultados totales</p>
+                        <p class="stat-value" id="statTotal">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Grupos únicos</p>
+                        <p class="stat-value" id="statGroups">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Últimas actualizaciones</p>
+                        <p class="stat-value" id="statLastUpdate">Hoy</p>
+                    </div>
+                </div>
+
+                <div class="footer-actions">
+                    <div class="button-group">
+                        <button class="primary-button" data-action="go-landing">Volver al inicio</button>
+                        <button class="secondary-button" data-action="export-json">Exportar datos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
     <template id="modal-confirm">
         <div class="modal-overlay" id="modalOverlay">
             <div class="modal-card glass-panel" role="dialog" aria-modal="true">
@@ -362,7 +540,9 @@
 
     <script src="js/utils.js"></script>
     <script src="js/scoring.js"></script>
+    <script src="js/analytics.js"></script>
     <script src="js/chart.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/app.js"></script>
 </body>
 
