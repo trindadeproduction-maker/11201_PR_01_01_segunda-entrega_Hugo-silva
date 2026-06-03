@@ -1,298 +1,259 @@
 # ConflictSync Nexus 2026
 
-Sistema avanzado de evaluación psicométrica para resolución de conflictos y dinámica relacional.
+**Sistema avanzado de evaluación psicométrica e interactiva para análisis de conflicto, comportamiento profesional y generación de perfiles de liderazgo.**
 
-**Evaluación Conductual, Emocional y Estratégica para Empresas, Leadership y HRTech**
+---
 
-## Características
+## 🧠 Descripción general
 
-✅ **Web App Moderna** - Experiencia minimalista y profesional  
-✅ **42 Preguntas Validadas** - Basadas en modelo psicométrico avanzado  
-✅ **Scoring Inteligente** - Sistema de scoring con validación espejo  
-✅ **Resultados Inmediatos** - Gráficos radar, percentiles e interpretación IA  
-✅ **Mobile-First** - Responsive y optimizado para cualquier dispositivo  
-✅ **Sin Dependencias** - HTML, CSS, JavaScript vanilla  
-✅ **Datos Locales** - JSON configuration, sin servidores backend requeridos  
+ConflictSync Nexus 2026 es una **SPA (Single Page Application)** diseñada para evaluar el comportamiento de usuarios en situaciones de conflicto mediante un sistema psicométrico, gamificación y scoring local.
 
-## Estructura de Carpetas
+El resultado genera un **arquetipo profesional**, métricas de coherencia, un índice de resolución de conflictos (CRI) y un **extracto exportable para CV / LinkedIn**.
+
+La aplicación funciona completamente en **frontend puro (HTML, CSS, JavaScript vanilla)** sin dependencias ni backend obligatorio.
+
+---
+
+## 🚀 Demo / Repositorio
+
+https://github.com/trindadeproduction-maker/11201_PR_01_01_TEST-Hugo-silva.git
+
+---
+
+## ✨ Características principales
+
+### 🎯 Evaluación psicométrica
+- 42+ preguntas validadas (incluyendo escenarios y espejo)
+- Tipos de respuesta: opción múltiple y escala Likert
+- Validación de consistencia con preguntas espejo
+
+### 🧮 Motor de scoring
+- Cálculo de perfiles (6 arquetipos)
+- Índice global de conflicto (CRI)
+- Normalización 0–100
+- Penalización del perfil evitativo
+- Validación de coherencia de respuestas
+
+### 🎮 Experiencia gamificada
+- Flujo tipo SPA con fases progresivas
+- Onboarding + 8 fases de interacción
+- Microinteracciones con temporizador (20s por pregunta)
+- Reconocimiento de respuestas rápidas
+- Insignias (badges) en `localStorage`
+
+### 📊 Resultados avanzados
+- Gráfico radar multi-perfil
+- Percentiles comparativos
+- Interpretación automática tipo IA
+- Extracto profesional para CV / LinkedIn
+- Alertas de incoherencia (<40%)
+
+### 📱 UX / UI
+- Mobile-first responsive design
+- Diseño brutalista cyberpunk (dark neon)
+- Interfaz minimalista y profesional
+- Optimizado para < 1s load time
+
+### ⚙️ Arquitectura
+- Sin backend obligatorio
+- Datos 100% JSON local
+- Modular JS (scoring, UI, utils, charts)
+- Compatible con despliegue estático
+
+---
+
+## 🧩 Perfiles psicológicos
+
+- **Mediador** → equilibrio entre objetivos y relaciones  
+- **Colaborativo** → cooperación y consenso  
+- **Conciliador** → armonía y bienestar emocional  
+- **Dominante** → control y confrontación directa  
+- **Competitivo** → orientación a resultados  
+- **Evitativo** → minimización del conflicto  
+
+---
+
+## 🧠 Sistema CRI (Conflict Resolution Index)
+
+El índice global se calcula mediante ponderación de perfiles:
+
+
+📌 Rango final normalizado: **0 – 100**
+
+---
+
+## 🧪 Consistencia psicométrica
+
+- Preguntas espejo: Q27–Q38
+- Detecta contradicciones de estilo de respuesta:
+  - Confrontación
+  - Mediación
+  - Colaboración
+  - Evitación
+  - Dominancia
+  - Negociación
+
+---
+
+## 📁 Estructura del proyecto
+
 conflictsync-nexus-2026/
-├── index.html # Archivo principal
+├── index.html
 ├── css/
-│ └── styles.css # Estilos completos
+│   └── styles.css
 ├── js/
-│ ├── app.js # Lógica principal de la app
-│ ├── scoring.js # Sistema de scoring psicométrico
-│ ├── utils.js # Utilidades
-│ └── chart.js # Generador de gráficos radar
+│   ├── app.js
+│   ├── scoring.js
+│   ├── utils.js
+│   └── chart.js
 ├── data/
-│ ├── questions.json # 42 preguntas del test
-│ ├── scoring.json # Reglas de scoring
-│ └── profiles.json # Definición de 6 perfiles
+│   ├── questions.json
+│   ├── scoring.json
+│   └── profiles.json
 ├── img/
-│ ├── logo.svg
-│ ├── logo-icon.svg
-│ ├── nexus-circle.svg
-│ └── [iconos de perfiles]
-├── README.md # Este archivo
-└── .gitignore # Configuración git
+│   ├── logo.svg
+│   ├── logo-icon.svg
+│   ├── nexus-circle.svg
+│   ├── brand-logo.svg
+│   ├── app-icon.svg
+│   ├── favicon.svg
+│   └── profile illustrations (*.svg)
+├── tests/
+├── backend/ (opcional API futura)
+└── README.md
 
+---
 
-## Instalación Rápida
+## ⚙️ Instalación y ejecución
 
-### 1. Clonar o descargar el proyecto
+### Clonar repositorio
 
-```bash
-git clone <repository>
-cd conflictsync-nexus-2026
-```
+git clone https://github.com/trindadeproduction-maker/11201_PR_01_01_TEST-Hugo-silva.git  
+cd conflictsync-nexus-2026  
 
-### 2. Ejecutar localmente
-- Opción A: abrir `index.html` directamente en el navegador
-- Opción B: usar Node.js con `npx http-server -p 8000`
-- Opción C: usar la extensión Live Server de VS Code
+---
 
+### Ejecutar localmente
 
-Instalar extensión "Live Server"
-Click derecho en index.html → Open with Live Server
+Opción A: abrir `index.html` en navegador
 
-Uso:
-Landing - Presenta el test
-Intro - Explica qué es y cómo funciona
-Beneficios - Muestra casos de uso
-Test - 42 preguntas con progreso visual
-Resultados - Perfil, gráficos, fortalezas, soft skills
-Cierre - Orientación a siguientes pasos
+Opción B (VS Code):
+- Instalar Live Server
+- Click derecho → Open with Live Server
 
-Editar Preguntas
-Agregar una pregunta
-Editar data/questions.json:
+---
 
-{
-  "id": 43,
-  "question": "Tu nueva pregunta aquí",
-  "type": "multiple",
-  "options": {
-    "A": "Opción A",
-    "B": "Opción B",
-    "C": "Opción C",
-    "D": "Opción D"
-  }
-}
+## 🎨 Personalización visual
 
-O para escala 1-5:
+### Colores principales
 
-{
-  "id": 43,
-  "question": "Tu pregunta aquí",
-  "type": "scale",
-  "scaleLabels": ["Muy bajo", "Bajo", "Neutral", "Alto", "Muy alto"]
-}
-
-Actualizar Scoring
-Editar data/scoring.json:
-
-"Q43": {
-  "A": { "mediador": 2, "colaborativo": 1 },
-  "B": { "dominante": 2 },
-  "C": { "colaborativo": 2 },
-  "D": { "evitativo": 2 }
-}
-
-Perfiles Disponibles
--Mediador - Equilibrio entre objetivos e interpersonal
--Colaborativo - Orientación a cooperación y consenso
--Conciliador - Prioriza armonía y bienestar emocional
--Dominante - Toma de control y confrontación directa
--Competitivo - Orientación a resultados y victoria
--Evitativo - Reducción de confrontación y tensión
-
-Sistema de Scoring
-    
-    Lógica
-1. Cada pregunta suma puntos a uno o más perfiles
-2. Normalización - Conversión de scores brutos a 0-100
-3. Índice Global - Promedio ponderado de todos los perfiles
-4. Validación - Preguntas espejo verifican consistencia
-5. Percentiles - Comparación con población de referencia
-
-Fórmula Global:
-Global Index = (mediador + colaborativo + conciliador + dominante*0.9) / 4 - (evitativo*0.5)
-
-Limitado a rango 0-100.
-
-Personalizar Branding
-Cambiar Colores
-Editar css/styles.css - sección :root:
 :root {
-    --primary: #0E5BA8;           /* Azul principal */
-    --secondary: #5B4A8F;         /* Púrpura */
-    --success: #2DB995;           /* Verde */
-    --warning: #F39C12;           /* Naranja */
-    --danger: #E74C3C;            /* Rojo */
+  --primary: #0E5BA8;
+  --secondary: #5B4A8F;
+  --success: #2DB995;
+  --warning: #F39C12;
+  --danger: #E74C3C;
 }
 
-Cambiar Textos
-Landing: Editar template screen-landing en index.html
-Intro/Beneficios: Editar template screen-intro y screen-benefits
-Resultados: Editar template screen-results
-Actualizar Logo
-Reemplazar img/logo.svg y img/nexus-circle.svg
-Ajustar tamaño en CSS si es necesario
-Despliegue
-GitHub Pages
-Push a repositorio en GitHub
-Settings → Pages → Source: main branch
-App disponible en https://usuario.github.io/repo
-Netlify
-Conectar repositorio
-Build command: (dejar vacío - es static)
-Publish directory: /
-Deploy
-Vercel
-Importar proyecto
-No requiere configuración especial
-Deploy automático
-API Local
-El app usa JSON local. Para integrar con backend:
-
-Crear endpoints:
-
-GET /api/questions - devuelve preguntas
-GET /api/scoring - devuelve reglas de scoring
-POST /api/results - guarda resultado
-En js/app.js, reemplazar:
-const response = await fetch('/api/questions');
-const questions = await response.json();
-
-Características Avanzadas
-Validación Espejo
-Preguntas 27-38 son preguntas espejo que validan consistencia:
-
-P27/P28 - Confrontación
-P29/P30 - Mediación
-P31/P32 - Colaboración
-P33/P34 - Evitación
-P35/P36 - Dominancia
-P37/P38 - Negociación
-Gráfico Radar
-Mostrado en resultados con 6 ejes (uno por perfil).
-
-Editar en js/chart.js para personalizar:
-ctx.strokeStyle = '#0E5BA8'; // Color del gráfico
-ctx.lineWidth = 3;          // Grosor de línea
-
-Testing
-Preguntas de test para verificar scoring:
-
-Perfil Dominante: Responder A/C/A/D en Q1-Q4
-Perfil Mediador: Responder B/D/B/C en Q1-Q4
-Perfil Colaborativo: Responder D/B/C/D en Q1-Q4
-Performance
-Load Time: < 1s (sin red requerida)
-Bundle Size: ~ 150KB total
-Mobile: Optimizado para 4G
-Accessibility: WCAG 2.1 Level AA
-SEO
-Ya incluido:
-
-Meta tags
-Open Graph
-Structured data
-Responsive viewport
-Licencia
-© 2026 ConflictSync. Todos los derechos reservados.
-
-Soporte
-Para reportar bugs o sugerir mejoras:
-
-Email: support@conflictsync.com
-Issues: GitHub Issues
-Docs: conflictsync.com/docs
-
+### Branding
+- Reemplazar SVG en `/img`
+- logo.svg
+- brand-logo.svg
+- app-icon.svg
 
 ---
 
-## 🙈 .gitignore
+## ✏️ Personalización de contenido
 
-Dependencias
-node_modules/
-package-lock.json
-yarn.lock
+Preguntas:
+data/questions.json
 
-Archivos de sistema
-.DS_Store
-Thumbs.db
-*.swp
-*.swo
-*~
+Scoring:
+data/scoring.json
 
-IDE
-.vscode/
-.idea/
-*.sublime-project
-*.sublime-workspace
-.atom/
-
-Logs
-.log
-npm-debug.log
-
-Temporales
-.tmp/
-dist/
-build/
-
-Env
-.env
-.env.local
-.env.*.local
-
-Analytics
-analytics.json
-
-Backups
-*.bak
-*.backup
-
+Perfiles:
+data/profiles.json
 
 ---
 
-## ✨ Instrucciones Finales de Uso
+## 📊 Resultados del sistema
 
-### 1. **Copiar todos los archivos** a tu carpeta `Copilot_test/`
+- Perfil psicológico final
+- Índice CRI (0–100)
+- Radar chart de 6 ejes
+- Percentiles comparativos
+- Texto exportable profesional
+- Insignias de progreso
+- Alertas de coherencia
 
-### 2. **Crear SVGs básicos** para las imágenes (o usa placeholders):
+---
 
-```bash
-# En img/
-- logo.svg (120x120)
-- nexus-circle.svg (use el logo circular del PDF)
-- logo-icon.svg (32x32)
+## 🧩 Características avanzadas
 
-3. Servir localmente:
-cd Copilot_test
-python -m http.server 8000
-# Abrir http://localhost:8000
+- Validación espejo psicométrica
+- Microinteracciones temporizadas
+- Guardado de progreso en localStorage
+- Generación de arquetipo dinámico
+- Exportación de texto profesional
+- Diseño responsive completo
+- SEO básico (meta + Open Graph)
 
+---
 
-4. Probar el flujo:
-Landing → Intro → Beneficios → Test (responder todas) → Resultados
+## 🧪 Testing
 
-5. Customizar según necesites:
-Cambiar colores en CSS
-Ajustar textos en HTML templates
-Modificar perfiles en data/profiles.json
-Agregar/editar preguntas en data/questions.json
+- Pruebas unitarias para scoring
+- Validación de consistencia
+- Casos simulados:
+  - Dominante
+  - Mediador
+  - Colaborativo
 
-🎯 Resumen Técnico
-Aspecto	Especificación
-Frontend	HTML5, CSS3, JavaScript ES6+
-Responsivo	Mobile-first, tablets, desktop
-Datos	JSON local
-Scoring	Psicométrico validado
-Perfiles	6 tipos (Mediador, Colaborativo, etc.)
-Preguntas	38 (26 base + 4 escenarios + 8 espejo)
-Resultados	Gráfico radar, percentiles, soft skills
-Performance	< 1s load time
-Bundle	~150KB total
-A11y	WCAG 2.1 AA
+---
+
+## ⚡ Performance
+
+- Load time: < 1s
+- Bundle: ~150KB
+- Sin dependencias externas
+- Compatible con móviles 4G
+- WCAG 2.1 AA
+
+---
+
+## 🌐 Deploy
+
+GitHub Pages:
+- Push a main branch
+- Settings → Pages → enable
+
+Netlify / Vercel:
+- Import repo
+- Deploy sin build step
+
+---
+
+## 🧾 Licencia
+
+© 2026 ConflictSync Nexus. Todos los derechos reservados.
+
+---
+
+## 📩 Soporte
+
+Email: support@conflictsync.com  
+GitHub Issues: disponible en repositorio  
+Docs: conflictsync.com/docs  
+
+---
+
+## 🧭 Nota final
+
+Este proyecto combina:
+
+- Psicología conductual aplicada  
+- UX gamificada  
+- Scoring analítico local  
+- Identidad visual cyberpunk profesional  
+
+Diseñado para educación, HRTech y evaluación de liderazgo.
