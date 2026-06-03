@@ -1,5 +1,7 @@
 # ConflictSync Nexus 2026
 
+![ConflictSync Nexus Logo](img/logo.conflict.png)
+
 **Sistema avanzado de evaluación psicométrica e interactiva para análisis de conflicto, comportamiento profesional y generación de perfiles de liderazgo.**
 
 ---
