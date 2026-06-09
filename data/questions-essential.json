@@ -1,0 +1,142 @@
+[
+  {
+    "id": "E01",
+    "question": "En un desacuerdo de equipo, priorizo mantener la armonía del grupo por encima de defender mi punto de vista personal.",
+    "type": "scale",
+    "dimension": "cooperacion",
+    "scaleLabels": ["Falso", "Rara vez", "A veces", "Frecuentemente", "Totalmente identificado"]
+  },
+  {
+    "id": "E02",
+    "question": "Prefiero posponer una discusión difícil si intuyo que los ánimos están demasiado encendidos.",
+    "type": "scale",
+    "dimension": "evitacion",
+    "scaleLabels": ["Casi nunca", "Pocas veces", "Neutral", "Seguido", "Siempre"]
+  },
+  {
+    "id": "E03",
+    "question": "Cuando defiendo una idea, insisto firmemente hasta que los demás comprenden la validez de mi postura.",
+    "type": "scale",
+    "dimension": "asertividad",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "A menudo", "Completamente"]
+  },
+  {
+    "id": "E04",
+    "question": "Busco activamente un punto intermedio donde ambas partes cedan un poco para cerrar el conflicto rápido.",
+    "type": "scale",
+    "dimension": "negociacion",
+    "scaleLabels": ["Falso", "Poco", "Moderado", "Bastante", "Totalmente"]
+  },
+  {
+    "id": "E05",
+    "question": "Me resulta sencillo ponerme en el lugar del otro, incluso cuando sus argumentos me parecen incorrectos.",
+    "type": "scale",
+    "dimension": "empatia",
+    "scaleLabels": ["Muy difícil", "Algo difícil", "Neutral", "Fácil", "Muy fácil"]
+  },
+  {
+    "id": "E06",
+    "question": "En una confrontación directa, tiendo a alterar mi tono de voz o mostrar signos visibles de tensión.",
+    "type": "scale",
+    "dimension": "regulacion_emocional",
+    "scaleLabels": ["Siempre", "A menudo", "A veces", "Rara vez", "Nunca"]
+  },
+  {
+    "id": "E07",
+    "question": "Considero que un conflicto es una oportunidad excelente para innovar y mejorar procesos internos.",
+    "type": "scale",
+    "dimension": "colaboracion",
+    "scaleLabels": ["En desacuerdo", "Poco de acuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": "E08",
+    "question": "Si alguien me contradice con firmeza en público, mi primera reacción instintiva es ponerme a la defensiva.",
+    "type": "scale",
+    "dimension": "regulacion_emocional",
+    "scaleLabels": ["Totalmente", "Bastante", "A veces", "Poco", "Casi nunca"]
+  },
+  {
+    "id": "E09",
+    "question": "Acepto soluciones rápidas aunque no corrijan el problema de fondo, con tal de disipar la tensión laboral.",
+    "type": "scale",
+    "dimension": "evitacion",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "Casi siempre", "Siempre"]
+  },
+  {
+    "id": "E10",
+    "question": "Expreso mis desacuerdos con claridad y respeto, sin importar la jerarquía de mi interlocutor.",
+    "type": "scale",
+    "dimension": "asertividad",
+    "scaleLabels": ["Falso", "Poco reflejado", "Neutral", "Bastante", "Exacto"]
+  },
+  {
+    "id": "E11",
+    "question": "Ceder en mis demandas no me genera frustración si el beneficio colectivo es evidente.",
+    "type": "scale",
+    "dimension": "cooperacion",
+    "scaleLabels": ["Muy en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": "E12",
+    "question": "Disfruto liderar el proceso de lluvia de ideas para encontrar salidas creativas mutuas en crisis de equipo.",
+    "type": "scale",
+    "dimension": "colaboracion",
+    "scaleLabels": ["Nada parecido", "Poco", "Algo", "Mucho", "Es mi estilo"]
+  },
+  {
+    "id": "E13",
+    "question": "Dividir las diferencias equitativamente (50/50) es siempre mi estrategia inicial en un regateo.",
+    "type": "scale",
+    "dimension": "negociacion",
+    "scaleLabels": ["Falso", "Rara vez", "A veces", "Frecuentemente", "Totalmente"]
+  },
+  {
+    "id": "E14",
+    "question": "Escucho activamente e investigo los motivos ocultos del malestar de mi contraparte antes de proponer algo.",
+    "type": "scale",
+    "dimension": "empatia",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "Casi siempre", "Siempre"]
+  },
+  {
+    "id": "E15",
+    "question": "Prefiero que un tercero neutral tome la decisión final si un debate interno dura más de una hora.",
+    "type": "scale",
+    "dimension": "evitacion",
+    "scaleLabels": ["No me identifica", "Poco", "Neutral", "Bastante", "Totalmente"]
+  },
+  {
+    "id": "E16",
+    "question": "Mantengo mi objetividad analítica fija en los datos aun cuando la contraparte recurre a ataques personales.",
+    "type": "scale",
+    "dimension": "regulacion_emocional",
+    "scaleLabels": ["Imposible", "Difícil", "A veces", "Logrado", "Siempre dominado"]
+  },
+  {
+    "id": "E17",
+    "question": "Me aseguro de que todas las partes expresen sus opiniones antes de dar por cerrado un acuerdo técnico.",
+    "type": "scale",
+    "dimension": "colaboracion",
+    "scaleLabels": ["Falso", "Pocas veces", "A veces", "Casi siempre", "Totalmente cierto"]
+  },
+  {
+    "id": "E18",
+    "question": "Hago valer mi autoridad o conocimiento técnico experto si veo que la parálisis por análisis frena el proyecto.",
+    "type": "scale",
+    "dimension": "asertividad",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "Frecuentemente", "Siempre"]
+  },
+  {
+    "id": "E19",
+    "question": "Me adapto con agilidad a las peticiones del cliente interno, sacrificando mis tiempos si es necesario.",
+    "type": "scale",
+    "dimension": "cooperacion",
+    "scaleLabels": ["Nada de acuerdo", "Poco", "Neutral", "De acuerdo", "Totalmente"]
+  },
+  {
+    "id": "E20",
+    "question": "Considero que una negociación exitosa implica necesariamente que ambas partes cedan pretensiones originales.",
+    "type": "scale",
+    "dimension": "negociacion",
+    "scaleLabels": ["En desacuerdo", "Parcialmente", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  }
+]

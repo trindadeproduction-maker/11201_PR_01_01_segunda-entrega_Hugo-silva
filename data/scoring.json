@@ -5,126 +5,147 @@
     "C": { "evitativo": 2 },
     "D": { "colaborativo": 2, "conciliador": 1 }
   },
+
   "Q3": {
-    "A": { "competitivo": 2, "dominante": 1 },
+    "A": { "competitivo": 2 },
     "B": { "conciliador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q4": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q6": {
     "A": { "competitivo": 2 },
     "B": { "conciliador": 2 },
     "C": { "mediador": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q7": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "conciliador": 2 }
   },
+
   "Q9": {
     "A": { "competitivo": 2 },
     "B": { "conciliador": 2 },
     "C": { "mediador": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q10": {
     "A": { "dominante": 2 },
     "B": { "conciliador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q12": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "conciliador": 2 }
   },
+
   "Q13": {
     "A": { "mediador": 2 },
     "B": { "competitivo": 2 },
     "C": { "conciliador": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q15": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q16": {
     "A": { "competitivo": 2 },
     "B": { "conciliador": 2 },
     "C": { "mediador": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q18": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q19": {
-    "A": { "dominante": 2, "mediador": 1 },
-    "B": { "competitivo": 1 },
+    "A": { "dominante": 2 },
+    "B": { "competitivo": 2 },
     "C": { "mediador": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q21": {
     "A": { "dominante": 2 },
     "B": { "colaborativo": 2 },
     "C": { "mediador": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q22": {
     "A": { "competitivo": 2 },
     "B": { "conciliador": 2 },
     "C": { "evitativo": 2 },
     "D": { "colaborativo": 2 }
   },
+
   "Q23": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q25": {
     "A": { "competitivo": 2 },
     "B": { "conciliador": 2 },
     "C": { "mediador": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q26": {
     "A": { "dominante": 2 },
     "B": { "colaborativo": 2 },
     "C": { "mediador": 2 },
     "D": { "conciliador": 2 }
   },
+
   "Q27": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "evitativo": 2 }
   },
+
   "Q28": {
     "A": { "competitivo": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "conciliador": 2 }
   },
+
   "Q29": {
     "A": { "dominante": 2 },
     "B": { "mediador": 2 },
     "C": { "colaborativo": 2 },
     "D": { "conciliador": 2 }
   },
+
   "Q30": {
     "A": { "competitivo": 2 },
     "B": { "mediador": 2 },

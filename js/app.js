@@ -1,121 +1,157 @@
-// ConflictSync Nexus 2026 - Main App
+/**
+ * ConflictSync Nexus 2026 - Main Application Controller
+ * Updated for HTML v2026 screens + fixed routing + corrected DOM bindings
+ */
 class ConflictSyncApp {
     constructor() {
-        this.currentScreen = 'landing';
-        this.currentQuestion = 0;
-        this.answers = {};
-        this.questionTimings = {};
-        this.questionStartTimestamp = null;
-        this.quickResponseBlocked = {};
-        this.minResponseMs = 2000;
-        this.demographics = {};
-        this.results = null;
-        this.questions = [];
-        this.profiles = {};
-        this.scoring = {};
-        this.scaleResizeHandler = null;
+        this.state = {
+            currentScreen: 'landing',
+            currentQuestionIndex: 0,
+            answers: {},
+            timingsMs: {},
+            questionStartTs: null,
+            rapidBlocked: {},
+            demographics: {},
+            results: null,
+            questions: [],
+            scoringConfig: {},
+            profilesConfig: {},
+            testMode: 'essential',
+            isAuthenticated: false,
+            isPremium: false,
+            resultStored: false,
+            resizeHandler: null
+        };
+
+        this.modeConfig = {
+            essential: {
+                id: 'essential',
+                label: 'Essential',
+                questionCount: 20,
+                sourceFile: 'data/questions-essential.json',
+                requiresAuth: false,
+                requiresPremium: false
+            },
+            advanced: {
+                id: 'advanced',
+                label: 'Advanced',
+                questionCount: 38,
+                sourceFile: 'data/questions-advanced.json',
+                requiresAuth: true,
+                requiresPremium: false
+            },
+            premium: {
+                id: 'premium',
+                label: 'Premium',
+                questionCount: 80,
+                sourceFile: 'data/questions-premium.json',
+                requiresAuth: true,
+                requiresPremium: true
+            }
+        };
+
+        window.__onSkipTest = () => this.skipTestDevMode();
+        this.__enableSkipShortcut = true;
+
+        window.addEventListener('keydown', (e) => {
+            if (!this.__enableSkipShortcut) return;
+            if (this.state.currentScreen !== 'test') return;
+
+            const isShortcut = e.ctrlKey && e.shiftKey && e.code === 'KeyS';
+
+            if (isShortcut) {
+                e.preventDefault();
+                this.skipTestDevMode();
+            }
+        });
 
         this.init();
     }
 
-    async init() {
-        await this.loadData();
-        this.setupEventListeners();
-        // Respect location.hash for deep linking (e.g. #welcome, #conflictsync)
-        const initial = (window.location.hash && window.location.hash.replace('#', '')) || 'landing';
-        // Ensure known screen
-        const known = document.getElementById(`screen-${initial}`) ? initial : 'landing';
-        this.goScreen(known);
-
-        // Handle back/forward navigation
-        window.addEventListener('hashchange', () => {
-            const screen = (window.location.hash && window.location.hash.replace('#', '')) || 'landing';
-            if (screen !== this.currentScreen) this.goScreen(screen);
-        });
+    get appRoot() {
+        return document.getElementById('app');
     }
 
-    async loadData() {
+    get activeMode() {
+        return this.modeConfig[this.state.testMode] || this.modeConfig.essential;
+    }
+
+    async init() {
+        await this.loadAppConfigurations();
+        this.setupEventListeners();
+        this.syncScreenFromHash();
+        window.addEventListener('hashchange', () => this.syncScreenFromHash());
+    }
+
+    syncScreenFromHash() {
+        const hash = (window.location.hash || '#landing').replace('#', '');
+        const validScreens = [
+            'landing',
+            'welcome',
+            'conflictsync',
+            'intro',
+            'benefits',
+            'test-selector',
+            'test',
+            'results',
+            'comparative'
+        ];
+
+        const screen = validScreens.includes(hash) ? hash : 'landing';
+        this.goScreen(screen);
+    }
+
+    async loadAppConfigurations() {
         try {
-            const [questionsRes, scoringRes, profilesRes] = await Promise.all([
-                fetch('data/questions.json'),
-                fetch('data/scoring.json'),
-                fetch('data/profiles.json')
+            const [scoringRes, profilesRes] = await Promise.all([
+                fetch('data/scoring.json').then(r => (r.ok ? r.json() : {})),
+                fetch('data/profiles.json').then(r => (r.ok ? r.json() : {}))
             ]);
 
-            this.questions = await questionsRes.json();
-            this.scoring = await scoringRes.json();
-            this.profiles = await profilesRes.json();
-        } catch (error) {
-            console.error('Error loading data:', error);
+            this.state.scoringConfig = scoringRes || {};
+            this.state.profilesConfig = profilesRes || {};
+        } catch (e) {
+            this.state.scoringConfig = {};
+            this.state.profilesConfig = {};
         }
     }
 
     setupEventListeners() {
-        const app = document.getElementById('app');
+        const root = this.appRoot;
+        if (!root) return;
 
-        app.addEventListener('click', (e) => {
-            const action = e.target.closest('[data-action]');
-            if (action) {
-                this.handleAction(action.dataset.action, e);
-                return;
-            }
+        root.addEventListener('click', (e) => this.handleRootClick(e));
+        root.addEventListener('change', (e) => this.handleRootChange(e));
 
-            const scaleBtn = e.target.closest('button.scale-button');
-            if (scaleBtn) {
-                const group = scaleBtn.closest('.scale-container');
-                group?.querySelectorAll('button.scale-button').forEach(btn => btn.classList.remove('selected'));
-                scaleBtn.classList.add('selected');
-                this.handleScaleAnswer(scaleBtn.dataset.value);
-                return;
-            }
-
-            // click on multiple-choice label: select immediately and save
-            const optLabel = e.target.closest('label.option');
-            if (optLabel) {
-                const input = optLabel.querySelector('input[type="radio"]');
-                if (input) {
-                    input.checked = true;
-                    const parent = optLabel.parentElement;
-                    parent?.querySelectorAll('label.option').forEach(l => l.classList.remove('selected'));
-                    optLabel.classList.add('selected');
-                    this.handleAnswer(input.value);
-                }
-            }
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#modalOverlay')) return;
+            this.handleRootClick(e);
         });
+    }
 
-        const processPointerSelection = (e) => {
-            const btn = e.target.closest('button.scale-button');
-            if (btn) {
-                btn.classList.add('flipped');
-                const group = btn.closest('.scale-container');
-                group?.querySelectorAll('button.scale-button').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-                this.handleScaleAnswer(btn.dataset.value);
-                setTimeout(() => btn.classList.remove('flipped'), 900);
-                return;
-            }
+    handleRootClick(event) {
+        const actionEl = event.target.closest('[data-action]');
+        if (actionEl) {
+            event.preventDefault();
+            this.handleAction(actionEl.dataset.action, event);
+            return;
+        }
 
-            const lbl = e.target.closest('label.option');
-            if (lbl) {
-                const input = lbl.querySelector('input[type="radio"]');
-                if (input) {
-                    input.checked = true;
-                    const parent = lbl.parentElement;
-                    parent?.querySelectorAll('label.option').forEach(l => l.classList.remove('selected'));
-                    lbl.classList.add('selected');
-                    this.handleAnswer(input.value);
-                }
-            }
-        };
+        const scaleButton = event.target.closest('button.scale-button');
+        if (scaleButton) {
+            this.selectScaleAnswer(scaleButton);
+        }
 
-        app.addEventListener('pointerdown', processPointerSelection, { passive: true });
-        app.addEventListener('touchstart', processPointerSelection, { passive: true });
+        const optionLabel = event.target.closest('label.option');
+        if (optionLabel) {
+            this.selectMultipleChoiceAnswer(optionLabel);
+        }
+    }
 
-        app.addEventListener('change', (e) => {
-            if (e.target.matches('input[name="question"]')) {
-                this.handleAnswer(e.target.value);
-            }
-        });
+    handleRootChange(event) {
+        if (event.target.matches('input[name="question"]')) {
+            this.handleAnswer(event.target.value);
+        }
     }
 
     handleAction(action, event) {
@@ -127,658 +163,593 @@ class ConflictSyncApp {
             'go-benefits': () => this.goScreen('benefits'),
             'go-conflictsync': () => this.goScreen('conflictsync'),
             'go-welcome': () => this.goScreen('welcome'),
-            'start-test': () => this.startTest(),
+            'go-test-selector': () => this.goScreen('test-selector'),
+
+            'select-essential': () => this.orchestrateTierSelection('essential'),
+            'select-advanced': () => this.orchestrateTierSelection('advanced'),
+            'select-premium': () => this.orchestrateTierSelection('premium'),
+
             'next-question': () => this.nextQuestion(),
             'prev-question': () => this.prevQuestion(),
             'confirm-exit': () => this.showExitConfirm(),
             'modal-cancel': () => this.closeModal(),
-            'modal-confirm': () => { this.closeModal(); this.goScreen('landing'); },
+            'modal-confirm': () => {
+                this.closeModal();
+                this.resetCurrentTest();
+                this.goScreen('test-selector');
+            },
+
             'download-pdf': () => this.downloadPDF(),
             'copy-cv': () => this.copyCVSkills(),
             'apply-linkedin': () => this.openLinkedIn(),
-            'get-recommendations': () => this.goScreen('demographics'),
-            'go-results': () => this.goScreen('results'),
-            'skip-demographics': () => this.skipDemographics(),
-            'submit-demographics': () => this.submitDemographics(),
+
             'go-comparative': () => this.goScreen('comparative'),
             'refresh-comparative': () => this.renderComparativeChart(),
             'export-comparative': () => this.exportComparativeData(),
-            'export-json': () => Analytics.exportAsJSON(),
+            'export-json': () => this.exportAsJSON(),
             'finish': () => this.goScreen('landing')
         };
 
-        if (actions[action]) {
-            actions[action]();
-            // reflect navigation in URL hash when screen changed (use Ui helper if available)
-            if (typeof Ui !== 'undefined' && Ui && typeof Ui.setHash === 'function') {
-                Ui.setHash(this.currentScreen);
-            } else {
-                try { if (this.currentScreen) window.location.hash = `#${this.currentScreen}`; } catch (e) {}
-            }
+        const fn = actions[action];
+        if (fn) {
+            fn();
+            this.syncHashState();
         }
     }
 
     goScreen(screen) {
-        const app = document.getElementById('app');
+        const root = this.appRoot;
+        
+        if (!root) return;
 
-        if (this.scaleResizeHandler) {
-            window.removeEventListener('resize', this.scaleResizeHandler);
-            this.scaleResizeHandler = null;
+        if (screen === 'test' && !this.state.questions.length) {
+            screen = 'test-selector';
         }
 
-        // graceful transition: render new template inside #app and animate entrance
+        if (screen === 'results' && !this.state.questions.length) {
+            screen = 'test-selector';
+        }
+
         const template = document.getElementById(`screen-${screen}`);
-        if (!template) return;
-
-        this.currentScreen = screen;
-
-        // clear existing content with a small fade (if present)
-        const existing = app.firstElementChild;
-        if (existing) {
-            existing.classList.add('screen-exit');
-            // remove after animation
-            setTimeout(() => { if (existing && existing.parentNode === app) existing.remove(); }, 220);
+        if (!template) {
+            console.warn('[Navigation] Missing screen:', screen);
+            return;
         }
 
-        const clone = template.content.cloneNode(true);
-        app.appendChild(clone);
+        this.state.currentScreen = screen;
 
-        // animate entrance
-        const newScreen = app.querySelector('.screen');
-        if (newScreen) {
-            newScreen.classList.add('screen-enter');
-            // force layout then remove class to trigger CSS transition
-            requestAnimationFrame(() => requestAnimationFrame(() => newScreen.classList.remove('screen-enter')));
-            // focus first meaningful element for accessibility
-            setTimeout(() => {
-                const focusEl = newScreen.querySelector('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])');
-                if (focusEl) {
-                    if (!focusEl.hasAttribute('tabindex')) focusEl.setAttribute('tabindex', '-1');
-                    focusEl.style.outline = 'none';
-                    focusEl.style.boxShadow = 'none';
-                    focusEl.focus();
-                }
-            }, 260);
-        }
+        root.replaceChildren(template.content.cloneNode(true));
 
-        if (screen === 'test') {
-            this.renderQuestion();
-        }
+        const newScreen = root.querySelector('.screen');
+        newScreen?.classList.add('screen-enter');
 
-        if (screen === 'results') {
-            setTimeout(() => this.renderResults(), 100);
-        }
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => newScreen?.classList.remove('screen-enter'));
+        });
 
-        if (screen === 'comparative') {
-            setTimeout(() => this.renderComparativeChart(), 100);
-        }
+        if (screen === 'test') this.renderQuestion();
+        if (screen === 'results') setTimeout(() => this.renderResults(), 100);
+        if (screen === 'comparative') setTimeout(() => this.renderComparativeChart(), 100);
 
-        const labels = {
-            landing: 'Pantalla principal cargada.',
-            intro: 'Introducción lista para comenzar.',
-            benefits: 'Beneficios visibles.',
-            test: 'Evaluación iniciada.',
-            results: 'Resultados disponibles.',
-            demographics: 'Formulario demográfico listo.',
-            closure: 'Ruta de cierre lista.'
-        };
-
-        if (typeof Ui !== 'undefined' && Ui && typeof Ui.announce === 'function') {
-            Ui.announce(labels[screen] || 'Pantalla actualizada.');
-        }
-
+        this.announceScreenToAccessibility(screen);
         window.scrollTo(0, 0);
+        Ui.onScreenChange(screen, root); // pending
     }
 
     startTest() {
-        this.currentQuestion = 0;
-        this.answers = {};
-        this.questionTimings = {};
-        this.quickResponseBlocked = {};
-        this.questionStartTimestamp = null;
+        this.state.currentQuestionIndex = 0;
+        this.state.answers = {};
+        this.state.timingsMs = {};
+        this.state.results = null;
+        this.state.resultStored = false;
+        this.state.questionStartTs = Date.now();
         this.goScreen('test');
     }
 
+    async orchestrateTierSelection(modeKey) {
+        const mode = this.modeConfig[modeKey] || this.modeConfig.essential;
+
+        if (mode.requiresAuth && !this.state.isAuthenticated) {
+            alert('Esta evaluación requiere iniciar sesión. Modo demo: se habilitará el acceso para continuar.');
+            this.state.isAuthenticated = true;
+        }
+
+        if (mode.requiresPremium && !this.state.isPremium) {
+            alert('Esta evaluación requiere acceso Premium. Modo demo: se habilitará el acceso para continuar.');
+            this.state.isPremium = true;
+        }
+
+        this.state.testMode = mode.id;
+
+        try {
+            const response = await fetch(mode.sourceFile);
+            if (!response.ok) throw new Error(`No se pudo cargar ${mode.sourceFile}`);
+
+            const loadedQuestions = await response.json();
+            this.state.questions = Array.isArray(loadedQuestions)
+                ? loadedQuestions.slice(0, mode.questionCount)
+                : [];
+        } catch (error) {
+            console.error('[Questions] Load failed:', error);
+            alert('No se pudieron cargar las preguntas. Revisa los archivos de datos.');
+            return;
+        }
+
+        if (!this.state.questions.length) {
+            alert('No hay preguntas disponibles para esta evaluación.');
+            return;
+        }
+
+        this.startTest();
+    }
+
     renderQuestion() {
-        if (!this.questions.length) return;
-
-        const q = this.questions[this.currentQuestion];
+        const q = this.state.questions[this.state.currentQuestionIndex];
+        const total = this.state.questions.length;
+        const index = this.state.currentQuestionIndex;
         const block = document.getElementById('questionBlock');
-        const questionHint = document.getElementById('questionHint');
 
-        if (!block) return;
+        if (!q || !block) return;
 
-        block.innerHTML = '';
+        this.state.questionStartTs = Date.now();
 
-        const typeLabel = document.createElement('div');
-        typeLabel.className = 'question-type';
-        typeLabel.textContent = this.getQuestionType(q);
-
-        const title = document.createElement('h3');
-        title.className = 'question-title';
-        title.textContent = q.question;
-
-        block.appendChild(typeLabel);
-        block.appendChild(title);
-
-        if (q.type === 'scale') {
-            this.renderScaleQuestion(q, block);
-            if (questionHint) {
-                questionHint.textContent = q.scaleLabels && q.scaleLabels.length
-                    ? 'Selecciona el número que mejor describe tu respuesta.'
-                    : 'Selecciona una respuesta en la escala del 1 al 5.';
-            }
-        } else {
-            this.renderMultipleChoice(q, block);
-            if (questionHint) {
-                questionHint.textContent = q.type === 'scenario'
-                    ? 'Lee el escenario con atención y elige la opción que más se parezca a tu reacción.'
-                    : 'Elige la alternativa que mejor describa tu comportamiento.';
-            }
-        }
-
-        this.questionStartTimestamp = performance.now();
-        this.hideValidationMessage();
-        delete this.quickResponseBlocked[this.currentQuestion];
-        this.updateProgress();
-        this.updateButtons();
-    }
-
-    renderScaleQuestion(q, container) {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'scale-container';
-
-        if (this.scaleResizeHandler) {
-            window.removeEventListener('resize', this.scaleResizeHandler);
-        }
-
-        const labels = q.scaleLabels || ['Nada parecido', 'Poco parecido', 'Depende', 'Bastante parecido', 'Me representa muchísimo'];
-
-        for (let i = 1; i <= 5; i++) {
-            const row = document.createElement('div');
-            row.className = 'scale-row';
-            const btn = document.createElement('button');
-            btn.className = 'scale-button';
-            btn.dataset.value = i;
-            btn.type = 'button';
-
-            if (this.answers[this.currentQuestion] == i) {
-                btn.classList.add('selected');
-            }
-
-            // create inner faces for flip effect: front (number) and back (label)
-            const inner = document.createElement('span');
-            inner.className = 'scale-inner';
-
-            const front = document.createElement('span');
-            front.className = 'scale-front';
-            front.textContent = i;
-
-            const back = document.createElement('span');
-            back.className = 'scale-back';
-            back.textContent = labels[i - 1];
-
-            inner.appendChild(front);
-            inner.appendChild(back);
-            btn.appendChild(inner);
-
-            row.appendChild(btn);
-            wrapper.appendChild(row);
-        }
-
-        container.appendChild(wrapper);
-
-        // after appended, compute widths so button adapts to the larger of front/back
-        const adjustWidths = () => {
-            wrapper.querySelectorAll('button.scale-button').forEach(btn => {
-                const front = btn.querySelector('.scale-front');
-                const back = btn.querySelector('.scale-back');
-                if (!front || !back) return;
-                // reset width to natural size before measuring
-                btn.style.width = 'auto';
-                // force layout
-                const fw = front.offsetWidth;
-                const bw = back.offsetWidth;
-                const pad = 28; // allow some horizontal padding
-                const target = Math.max(fw, bw) + pad;
-                btn.style.width = target + 'px';
-            });
-        };
-
-        // initial adjust and on resize
-        adjustWidths();
-        this.scaleResizeHandler = () => adjustWidths();
-        window.addEventListener('resize', this.scaleResizeHandler);
-    }
-
-    renderMultipleChoice(q, container) {
-        const optionsDiv = document.createElement('div');
-        optionsDiv.className = 'question-options';
-
-        const options = ['A', 'B', 'C', 'D'];
-
-        options.forEach(opt => {
-            const label = document.createElement('label');
-            label.className = 'option';
-            if (this.answers[this.currentQuestion] === opt) {
-                label.classList.add('selected');
-            }
-
-            const input = document.createElement('input');
-            input.type = 'radio';
-            input.name = 'question';
-            input.value = opt;
-            input.checked = this.answers[this.currentQuestion] === opt;
-
-            const key = document.createElement('span');
-            key.className = 'choice-key';
-            key.textContent = opt;
-
-            const text = document.createElement('span');
-            text.textContent = q.options[opt];
-
-            label.appendChild(input);
-            label.appendChild(key);
-            label.appendChild(text);
-            optionsDiv.appendChild(label);
-        });
-
-        container.appendChild(optionsDiv);
-    }
-
-    handleAnswer(value) {
-        if (this.isRapidResponse()) {
-            this.quickResponseBlocked[this.currentQuestion] = true;
-            this.showValidationMessage();
-            this.updateButtons();
-            return;
-        }
-
-        delete this.quickResponseBlocked[this.currentQuestion];
-        this.answers[this.currentQuestion] = value;
-        this.recordQuestionTiming();
-        this.updateButtons();
-        if (typeof Ui !== 'undefined' && Ui && typeof Ui.announce === 'function') {
-            Ui.announce('Respuesta registrada. Puedes avanzar cuando quieras.');
-        }
-    }
-
-    handleScaleAnswer(value) {
-        if (this.isRapidResponse()) {
-            this.quickResponseBlocked[this.currentQuestion] = true;
-            this.showValidationMessage();
-            this.updateButtons();
-            return;
-        }
-
-        delete this.quickResponseBlocked[this.currentQuestion];
-        this.answers[this.currentQuestion] = parseInt(value, 10);
-        this.recordQuestionTiming();
-        this.updateButtons();
-        if (typeof Ui !== 'undefined' && Ui && typeof Ui.announce === 'function') {
-            Ui.announce('Respuesta registrada. Puedes avanzar cuando quieras.');
-        }
-    }
-
-    isRapidResponse() {
-        return this.questionStartTimestamp !== null && (performance.now() - this.questionStartTimestamp) < this.minResponseMs;
-    }
-
-    showValidationMessage() {
-        const el = document.getElementById('questionValidation');
-        if (!el) return;
-
-        el.textContent = 'Please take a moment to read the question before answering.';
-        el.hidden = false;
-        el.setAttribute('aria-live', 'polite');
-    }
-
-    hideValidationMessage() {
-        const el = document.getElementById('questionValidation');
-        if (!el) return;
-
-        el.hidden = true;
-        el.textContent = '';
-    }
-
-    recordQuestionTiming() {
-        if (this.questionStartTimestamp === null) return;
-        if (this.questionTimings[this.currentQuestion] !== undefined) return;
-
-        const elapsedMs = performance.now() - this.questionStartTimestamp;
-        this.questionTimings[this.currentQuestion] = elapsedMs;
-    }
-
-    nextQuestion() {
-        if (this.currentQuestion < this.questions.length - 1) {
-            this.currentQuestion++;
-            this.renderQuestion();
-        } else {
-            this.finishTest();
-        }
-    }
-
-    prevQuestion() {
-        if (this.currentQuestion > 0) {
-            this.currentQuestion--;
-            this.renderQuestion();
-        }
-    }
-
-    updateProgress() {
-        const total = this.questions.length;
-        const current = this.currentQuestion + 1;
-        const percentage = (current / total) * 100;
-
+        const progressText = document.getElementById('progressTextInline');
+        const progressTotal = document.getElementById('progressTotalInline');
         const progressBar = document.getElementById('progressBar');
-        const progressText = document.getElementById('progressText');
-        const progressTextInline = document.getElementById('progressTextInline');
-        const progressTotalInline = document.getElementById('progressTotalInline');
         const progressMeta = document.querySelector('.progress-meta');
+        const prevButton = document.getElementById('btnPrev');
+        const nextButton = document.getElementById('btnNext');
+        const answered = this.state.answers[index];
 
-        if (progressBar) progressBar.style.width = percentage + '%';
-        if (progressText) progressText.textContent = `${current} / ${total}`;
-        if (progressTextInline) progressTextInline.textContent = `${current}`;
-        if (progressTotalInline) progressTotalInline.textContent = `${total}`;
-        if (progressMeta) progressMeta.setAttribute('aria-valuenow', String(current));
-    }
-
-    updateButtons() {
-        const btnPrev = document.getElementById('btnPrev');
-        const btnNext = document.getElementById('btnNext');
-        const currentAnswer = this.answers[this.currentQuestion];
-        const hasAnswer = currentAnswer !== undefined && currentAnswer !== null;
-        const isBlocked = this.quickResponseBlocked[this.currentQuestion] === true;
-
-        if (btnPrev) {
-            if (this.currentQuestion === 0) {
-                btnPrev.style.opacity = '0';
-                btnPrev.style.pointerEvents = 'none';
-            } else {
-                btnPrev.style.opacity = '1';
-                btnPrev.style.pointerEvents = 'auto';
-            }
+        if (progressText) progressText.textContent = String(index + 1);
+        if (progressTotal) progressTotal.textContent = String(total);
+        if (progressBar) progressBar.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
+        if (progressMeta) {
+            progressMeta.setAttribute('aria-valuemax', String(total));
+            progressMeta.setAttribute('aria-valuenow', String(index + 1));
         }
+        if (prevButton) prevButton.disabled = index === 0;
+        if (nextButton) nextButton.textContent = index === total - 1 ? 'Ver resultados' : 'Siguiente';
 
-        if (btnNext) {
-            btnNext.disabled = !hasAnswer || isBlocked;
-            btnNext.setAttribute('aria-disabled', String(!hasAnswer || isBlocked));
-            btnNext.textContent = this.currentQuestion === this.questions.length - 1 ? 'Finalizar' : 'Siguiente';
-        }
+        const type = window.ScoringEngine?.normalizeQuestionType(q.type) || q.type || 'scale';
+        block.innerHTML = `
+            <h2 class="question-title">${this.escapeHtml(q.question || q.text || `Pregunta ${index + 1}`)}</h2>
+            ${type === 'scale' ? this.renderScaleOptions(q, answered) : this.renderChoiceOptions(q, answered)}
+        `
+        ;
+        this.showSpeedAlert(false);
     }
 
-    finishTest() {
-        this.calculateResults();
-        this.goScreen('results');
-    }
+    
 
-    calculateResults() {
-        this.results = Scoring.calculate(this.answers, this.questions, this.scoring, this.profiles);
-        this.results.questionTimings = { ...this.questionTimings };
-        
-        // Store result with demographics
-        Analytics.storeResult(this.results, this.demographics);
-    }
+    renderScaleOptions(question, answered) {
+        const labels = Array.isArray(question.scaleLabels) ? question.scaleLabels : [];
 
-    skipDemographics() {
-        this.demographics = { age: '', gender: '', country: '', customField: '' };
-        Analytics.storeResult(this.results, this.demographics);
-        this.goScreen('closure');
-    }
-
-    submitDemographics() {
-        const form = document.getElementById('demographicsForm');
-        if (!form) {
-            this.skipDemographics();
-            return;
-        }
-
-        const formData = new FormData(form);
-        this.demographics = {
-            age: formData.get('age') || '',
-            gender: formData.get('gender') || '',
-            country: formData.get('country') || '',
-            customField: formData.get('custom') || ''
-        };
-
-        Analytics.storeResult(this.results, this.demographics);
-        this.goScreen('closure');
-    }
-
-    renderComparativeChart() {
-        const canvas = document.getElementById('comparativeRadar');
-        if (!canvas) return;
-
-        const groupByField = document.getElementById('groupBySelect')?.value || 'country';
-        const comparative = Analytics.prepareComparativeData(groupByField);
-
-        if (Object.keys(comparative).length === 0) {
-            alert('No hay suficientes datos para realizar comparación.');
-            return;
-        }
-
-        const options = {
-            maxValue: 100,
-            seriesColors: [
-                '#0E5BA8', '#10B981', '#F59E0B', '#EC4899', '#EF4444', '#8B5CF6',
-                '#06B6D4', '#84CC16', '#F97316', '#D946EF', '#14B8A6', '#3B82F6'
-            ]
-        };
-
-        ChartBuilder.comparativeRadarChart(canvas, comparative, options);
-
-        // Update stats
-        const stats = Analytics.getSummaryStats();
-        const statField = groupByField === 'age' ? 'byAge' : groupByField === 'gender' ? 'byGender' : 'byCountry';
-        document.getElementById('statTotal').textContent = stats.totalResults;
-        document.getElementById('statGroups').textContent = stats[statField];
-        document.getElementById('statLastUpdate').textContent = 'Hoy';
-    }
-
-    exportComparativeData() {
-        const groupByField = document.getElementById('groupBySelect')?.value || 'country';
-        Analytics.exportComparativeAsCSV(groupByField);
-    }
-
-    renderResults() {
-        if (!this.results) return;
-
-        // 1. Asignación de Valores de Cabecera Dinámica (Banner Superior)
-        const resIcon = document.getElementById('res-profile-icon');
-        if (resIcon && typeof Utils !== 'undefined' && Utils.getProfileIcon) {
-            resIcon.innerText = Utils.getProfileIcon(this.results.primaryProfile.toLowerCase());
-        }
-
-        const resName = document.getElementById('res-profile-name');
-        if (resName) resName.innerText = this.results.primaryProfile;
-
-        const resNameDup = document.getElementById('res-profile-name-duplicate');
-        if (resNameDup) resNameDup.innerText = this.results.primaryProfile;
-
-        const resClassification = document.getElementById('res-classification');
-        if (resClassification) resClassification.innerText = this.results.classification || "Nivel Avanzado";
-
-        const resDesc = document.getElementById('res-profile-description');
-        if (resDesc) resDesc.innerText = this.results.interpretation || '';
-
-        // 2. Métrica Central e Interpretación Relacional
-        const resGlobalIndex = document.getElementById('res-global-index');
-        if (resGlobalIndex) resGlobalIndex.innerText = Utils.formatNumber(this.results.globalIndex);
-
-        const resClassDesc = document.getElementById('res-classification-desc');
-        if (resClassDesc) resClassDesc.innerText = this.results.classificationDescription || 'Nivel de consistencia evaluado de forma óptima.';
-
-        // 3. Renderizado del Gráfico Radar de la Constelación Psicológica
-        setTimeout(() => {
-            const canvas = document.getElementById('radarChart');
-            const legend = document.getElementById('radarLegend');
-            if (legend && this.results.percentiles) {
-                legend.innerHTML = Object.entries(this.results.percentiles).map(([name, value]) => {
-                    const color = typeof ChartBuilder !== 'undefined'
-                        ? ChartBuilder.getDimensionColor(name)
-                        : '#0E5BA8';
-                    return `
-                        <div class="radar-legend-item">
-                            <span class="legend-key" style="background: ${color};"></span>
-                            <span class="legend-name">${name}</span>
-                            <span class="legend-value">${value}%</span>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            if (canvas && typeof ChartBuilder !== 'undefined') {
-                ChartBuilder.radarChart(canvas, this.results.profiles, this.results.percentiles);
-            }
-        }, 150);
-
-        // 4. Texto Completo de la Interpretación Estratégica Inferior
-        const interpretationText = document.getElementById('interpretationText');
-        if (interpretationText) {
-            interpretationText.textContent = this.results.detailedInterpretation || this.results.interpretation;
-        }
-
-        // 5. Construcción e inyección de la Retícula de Enfoques (Percentiles)
-        const percentilesGrid = document.getElementById('percentilesGrid');
-        if (percentilesGrid && this.results.percentiles) {
-            percentilesGrid.innerHTML = Object.entries(this.results.percentiles).map(([name, value]) => {
-                const borderColour = typeof Utils !== 'undefined' ? Utils.getColorByProfile(name.toLowerCase()) : '#0E5BA8';
-                return `
-                    <div class="percentile-item" style="border-left: 4px solid ${borderColour};">
-                        <div class="percentile-fill" style="width: ${value}%;"></div>
-                        <div class="percentile-meta">
-                            <span class="percentile-name">${name}</span>
-                            <span class="percentile-value">${value}%</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // 6. Construcción e inyección del Listado de Fortalezas Clave
-        const strengthsList = document.getElementById('strengthsList');
-        if (strengthsList && this.results.strengths) {
-            strengthsList.innerHTML = this.results.strengths.map(s => `
-                <div class="strength-item">
-                    <div class="strength-icon">✓</div>
-                    <div class="strength-info">
-                        <h4>${s.title}</h4>
-                        <p>${s.description}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // 7. Construcción de las Etiquetas de Soft Skills Relacionadas
-        const softskillsList = document.getElementById('softskillsList');
-        if (softskillsList && this.results.softSkills) {
-            softskillsList.innerHTML = this.results.softSkills.map(skill =>
-                `<span class="skill-badge">${skill}</span>`
-            ).join('');
-        }
-    }
-
-    showExitConfirm() {
-        const modalTemplate = document.getElementById('modal-confirm');
-        const clone = modalTemplate.content.cloneNode(true);
-
-        document.getElementById('app').appendChild(clone);
-    }
-
-    closeModal() {
-        const overlay = document.getElementById('modalOverlay');
-        if (overlay) overlay.remove();
-    }
-
-    downloadPDF() {
-        if (!this.results) return;
-
-        const html = this.generatePDFContent();
-        const blob = new Blob([html], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `ConflictSync-${this.results.primaryProfile}.pdf`;
-        link.click();
-    }
-
-    generatePDFContent() {
         return `
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <meta charset="UTF-8">
-                <title>ConflictSync Result</title>
-                <style>
-                    body { font-family: Arial; margin: 40px; color: #333; }
-                    h1 { color: #0E5BA8; }
-                    .section { margin: 30px 0; }
-                    table { width: 100%; border-collapse: collapse; }
-                    td { padding: 10px; border: 1px solid #ddd; }
-                </style>
-            </head>
-            <body>
-                <h1>ConflictSync Nexus 2026</h1>
-                <h2>Tu Dimension de Resolución de Conflictos</h2>
-                
-                <div class="section">
-                    <h3>Dimension Predominante</h3>
-                    <p><strong>${this.results.primaryProfile}</strong></p>
-                    <p>${this.results.interpretation}</p>
-                </div>
+            <div class="scale-options" role="radiogroup" aria-label="Escala de respuesta">
+                ${[1, 2, 3, 4, 5].map(value => {
+                    const label = labels[value - 1] || String(value);
+                    const selected = Number(answered) === value;
+                    return `
+                        <button type="button" class="scale-button${selected ? ' selected' : ''}" data-value="${value}" aria-pressed="${selected}">
 
-                <div class="section">
-                    <h3>Índice Global</h3>
-                    <p>${this.results.globalIndex}/100 - ${this.results.classification}</p>
-                </div>
-
-                <div class="section">
-                    <h3>Fortalezas</h3>
-                    <ul>
-                        ${this.results.strengths.map(s => `<li>${s.title}: ${s.description}</li>`).join('')}
-                    </ul>
-                </div>
-
-                <div class="section">
-                    <h3>Soft Skills</h3>
-                    <p>${this.results.softSkills.join(', ')}</p>
-                </div>
-
-                <div class="section">
-                    <p><em>Documento generado desde ConflictSync Nexus 2026</em></p>
-                </div>
-            </body>
-            </html>
+                            <span class="scale-label">${this.escapeHtml(label)}</span>
+                        </button>
+                    `;
+                }).join('')}
+            </div>
         `;
     }
 
-    copyCVSkills() {
-        if (!this.results) return;
+    renderChoiceOptions(question, answered) {
+        const rawOptions = Array.isArray(question.options)
+            ? question.options
+            : Object.entries(question.options || {}).map(([value, label]) => ({ value, label }));
 
-        const skills = [
-            `Dimension: ${this.results.primaryProfile}`,
-            `Índice de Inteligencia Relacional: ${this.results.globalIndex}/100`,
-            `Competencias: ${this.results.softSkills.join(', ')}`
-        ].join('\n');
+        return `
+            <div class="choice-options" role="radiogroup" aria-label="Opciones de respuesta">
+                ${rawOptions.map((option, idx) => {
+                    const value = typeof option === 'string' ? option : option.value ?? option.id ?? String.fromCharCode(65 + idx);
+                    const label = typeof option === 'string' ? option : option.label ?? option.text ?? value;
+                    return `
+                        <label class="option${String(answered) === String(value) ? ' selected' : ''}">
+                            <input type="radio" name="question" value="${this.escapeHtml(value)}" ${String(answered) === String(value) ? 'checked' : ''}>
+                            <span>${this.escapeHtml(label)}</span>
+                        </label>
+                    `;
+                }).join('')}
+            </div>
+        `;
+    }
 
-        navigator.clipboard.writeText(skills).then(() => {
-            alert('Habilidades copiadas al portapapeles');
+    selectScaleAnswer(button) {
+        this.handleAnswer(button.dataset.value);
+        document.querySelectorAll('.scale-button').forEach(btn => {
+            const selected = btn === button;
+            btn.classList.toggle('selected', selected);
+            btn.setAttribute('aria-pressed', String(selected));
         });
     }
 
-    openLinkedIn() {
-        window.open('https://www.linkedin.com', '_blank', 'noopener,noreferrer');
+    selectMultipleChoiceAnswer(label) {
+        const input = label.querySelector('input[name="question"]');
+        if (!input) return;
+
+        input.checked = true;
+        this.handleAnswer(input.value);
+        document.querySelectorAll('label.option').forEach(option => {
+            option.classList.toggle('selected', option === label);
+        });
     }
 
-    getQuestionType(q) {
-        if (q.type === 'scale') return 'ESCALA 1-5';
-        if (q.type === 'multiple') return 'OPCIÓN MÚLTIPLE';
-        if (q.type === 'scenario') return 'ESCENARIO';
-        return 'PREGUNTA';
+handleAnswer(value) {
+const index = this.state.currentQuestionIndex;
+const now = Date.now();
+
+this.state.answers[index] = value;
+
+if (this.state.questionStartTs) {
+    const delta = now - this.state.questionStartTs;
+    this.state.timingsMs[index] = delta;
+
+    // UI-only rule: 3-second warning (NO scoring impact)
+    const isTooFast = delta < 3000;
+    this.showSpeedAlert(isTooFast);
+} else {
+    this.showSpeedAlert(false);
+}
+}
+
+    showSpeedAlert(show) {
+        document.querySelectorAll('.alert-bar').forEach(alert => alert.remove());
+
+        if (!show) return;
+
+        const alert = document.createElement('div');
+        alert.className = 'alert-bar';
+        alert.setAttribute('role', 'alert');
+        alert.textContent = 'vas muy rapido';
+
+        document.body.appendChild(alert);
+
+        window.setTimeout(() => {
+            alert.remove();
+        }, 2200);
+    }
+
+    nextQuestion() {
+        if (!this.hasAnswerForCurrentQuestion()) {
+            this.showValidation('Selecciona una respuesta antes de continuar.');
+            return;
+        }
+
+        this.showValidation('');
+
+        if (this.state.currentQuestionIndex >= this.state.questions.length - 1) {
+            this.goScreen('results');
+            this.syncHashState();
+            return;
+        }
+
+        this.state.currentQuestionIndex++;
+        this.renderQuestion();
+    }
+
+    prevQuestion() {
+        if (this.state.currentQuestionIndex === 0) return;
+        this.state.currentQuestionIndex--;
+        this.showValidation('');
+        this.renderQuestion();
+    }
+
+    hasAnswerForCurrentQuestion() {
+        const answer = this.state.answers[this.state.currentQuestionIndex];
+        return answer !== undefined && answer !== null && answer !== '';
+    }
+
+    skipTestDevMode() {
+        if (!this.state.questions.length) {
+            this.orchestrateTierSelection(this.state.testMode);
+            return;
+        }
+
+        this.state.questions.forEach((q, index) => {
+            if (this.state.answers[index] !== undefined) return;
+            const type = window.ScoringEngine?.normalizeQuestionType(q.type) || q.type || 'scale';
+            this.state.answers[index] = type === 'scale' ? 3 : this.getFirstChoiceValue(q, index);
+        });
+
+        this.goScreen('results');
+        this.syncHashState();
+    }
+
+    getFirstChoiceValue(question, index = 0) {
+        if (Array.isArray(question.options) && question.options.length) {
+            const option = question.options[0];
+            return typeof option === 'string' ? option : option.value ?? option.id ?? 'A';
+        }
+
+        const keys = Object.keys(question.options || {});
+        return keys[0] || String.fromCharCode(65 + index);
+    }
+
+    showValidation(message) {
+        const box = document.getElementById('questionValidation');
+        if (!box) return;
+
+        box.textContent = message;
+        box.hidden = !message;
+    }
+
+    showExitConfirm() {
+        const template = document.getElementById('modal-confirm');
+        if (!template || document.getElementById('modalOverlay')) return;
+        document.body.appendChild(template.content.cloneNode(true));
+    }
+
+    closeModal() {
+        document.getElementById('modalOverlay')?.remove();
+    }
+
+    resetCurrentTest() {
+        this.state.currentQuestionIndex = 0;
+        this.state.answers = {};
+        this.state.timingsMs = {};
+        this.state.questionStartTs = null;
+        this.state.rapidBlocked = {};
+        this.state.results = null;
+        this.state.resultStored = false;
+        this.state.questions = [];
+        this.showValidation('');
+    }
+
+    renderResults() {
+        if (typeof window.ScoringEngine === 'undefined') {
+            console.error('Missing ScoringEngine');
+            return;
+        }
+
+        const config = {
+            dimensions: this.state.scoringConfig?.dimensions || {},
+            profiles: this.state.profilesConfig || {}
+        };
+
+        this.state.results = window.ScoringEngine.calculateScores(
+            this.state.answers,
+            this.state.questions,
+            config
+        );
+
+        this.bindResultsToDOMView();
+
+        if (window.Analytics && !this.state.resultStored) {
+            window.Analytics.storeResult(this.state.results, this.state.demographics || {});
+            this.state.resultStored = true;
+        }
+    }
+
+    bindResultsToDOMView() {
+        const r = this.state.results;
+        if (!r) return;
+
+        const globalEl = document.getElementById('res-global-index');
+        if (globalEl) globalEl.textContent = r.globalIndex;
+
+        const tierEl = document.getElementById('resultsTierLabel');
+        if (tierEl) tierEl.textContent = this.activeMode.label;
+
+        const profileEl = document.getElementById('res-profile-name');
+        if (profileEl) profileEl.textContent = r.primaryProfile?.name || 'Perfil';
+
+        const profileDuplicateEl = document.getElementById('res-profile-name-duplicate');
+        if (profileDuplicateEl) profileDuplicateEl.textContent = r.primaryProfile?.name || 'Perfil';
+
+        const descEl = document.getElementById('res-profile-description');
+        if (descEl) descEl.textContent = r.primaryProfile?.description || '';
+
+        const interpretationEl = document.getElementById('interpretationText');
+        if (interpretationEl) interpretationEl.textContent = r.primaryProfile?.interpretation || r.primaryProfile?.description || '';
+
+        const strengths = document.getElementById('strengthsList');
+        if (strengths) {
+            const profileStrengths = r.primaryProfile?.strengths || [];
+            strengths.innerHTML = (profileStrengths.length ? profileStrengths : Object.keys(r.dimensions || {}))
+                .map(item => typeof item === 'string'
+                    ? `<div class="strength-item">${this.escapeHtml(item)}</div>`
+                    : `<div class="strength-item"><strong>${this.escapeHtml(item.title || '')}</strong><span>${this.escapeHtml(item.description || '')}</span></div>`)
+                .join('');
+        }
+
+        const softskills = document.getElementById('softskillsList');
+        if (softskills) {
+            softskills.innerHTML = (r.primaryProfile?.softSkills || [])
+                .map(skill => `<span class="skill-pill">${this.escapeHtml(skill)}</span>`)
+                .join('');
+        }
+
+        const dimensionsChartBox = document.getElementById('dimensionsChartBox');
+        if (dimensionsChartBox) {
+            dimensionsChartBox.innerHTML = Object.entries(r.dimensions || {})
+                .map(([dim, data]) => `
+                    <div class="dimension-row">
+                        <span>${this.escapeHtml(this.getDimensionLabel(dim))}</span>
+                        <div class="dimension-track"><div class="dimension-fill" style="width:${data.relativeScore}%"></div></div>
+                        <strong>${data.relativeScore}</strong>
+                    </div>
+                `)
+                .join('');
+        }
+
+        const percentilesGrid = document.getElementById('percentilesGrid');
+        if (percentilesGrid) {
+            percentilesGrid.innerHTML = Object.entries(r.dimensions || {})
+                .map(([dim, data]) => `<div class="percentile-card"><span>${this.escapeHtml(this.getDimensionLabel(dim))}</span><strong>${data.relativeScore}</strong></div>`)
+                .join('');
+        }
+
+        const profileBox = document.getElementById('primaryProfileBox');
+        if (profileBox && r.primaryProfile) {
+            profileBox.innerHTML = `
+                <h3>${this.escapeHtml(r.primaryProfile.name)}</h3>
+                <p>${r.primaryProfile.affinityScore}% match</p>
+            `;
+        }
+
+        const radar = document.getElementById('radarChartCanvas');
+        if (radar && window.ChartBuilder) {
+            window.ChartBuilder.renderThreeLayerRadar(radar, r, this.state.scoringConfig, this.state.testMode);
+        }
+
+        this.renderPsychometricValidation();
+    }
+
+    renderPsychometricValidation() {
+        const metrics = this.calculatePsychometricValidation();
+        const values = {
+            speed: metrics.speed,
+            consistency: metrics.consistency,
+            coherence: metrics.coherence,
+            reliability: metrics.reliability
+        };
+
+        Object.entries(values).forEach(([key, value]) => {
+            const textEl = document.getElementById(`psy-${key}`);
+            const barEl = document.getElementById(`psy-${key}-bar`);
+
+            if (textEl) textEl.textContent = `${value}%`;
+            if (barEl) requestAnimationFrame(() => { barEl.style.width = `${value}%`; });
+        });
+
+        const statusEl = document.getElementById('psychometricStatus');
+        if (statusEl) {
+            statusEl.textContent = `Fiabilidad: ${metrics.classification}`;
+            statusEl.dataset.level = metrics.classification.toLowerCase();
+        }
+    }
+
+    calculatePsychometricValidation() {
+        const totalQuestions = this.state.questions.length || Object.keys(this.state.answers).length || 1;
+        const answers = Array.from({ length: totalQuestions }, (_, index) => this.state.answers[index])
+            .filter(value => value !== undefined && value !== null && value !== '');
+
+        const numericAnswers = answers
+            .map(value => Number(value))
+            .filter(value => Number.isFinite(value));
+
+        const timings = Object.values(this.state.timingsMs || {})
+            .map(value => Number(value))
+            .filter(value => Number.isFinite(value) && value > 0);
+
+        const tierSpeed = {
+            essential: { min: 1800, ideal: 6500, max: 18000 },
+            advanced: { min: 2400, ideal: 8500, max: 24000 },
+            premium: { min: 2800, ideal: 10000, max: 30000 }
+        }[this.state.testMode] || { min: 2000, ideal: 7500, max: 22000 };
+
+        const avgMs = timings.length
+            ? timings.reduce((sum, value) => sum + value, 0) / timings.length
+            : tierSpeed.ideal;
+
+        const rapidCount = timings.filter(value => value < tierSpeed.min).length;
+        const rapidRate = timings.length ? rapidCount / timings.length : 0;
+        const speedDistance = Math.abs(avgMs - tierSpeed.ideal) / tierSpeed.ideal;
+        const speed = this.clampScore(100 - rapidRate * 62 - speedDistance * 24);
+
+        const deltas = [];
+        for (let i = 1; i < numericAnswers.length; i++) {
+            deltas.push(Math.abs(numericAnswers[i] - numericAnswers[i - 1]));
+        }
+
+        const avgDelta = deltas.length
+            ? deltas.reduce((sum, value) => sum + value, 0) / deltas.length
+            : 1.2;
+        const extremeRate = deltas.length
+            ? deltas.filter(value => value >= 4).length / deltas.length
+            : 0;
+
+        const counts = numericAnswers.reduce((acc, value) => {
+            acc[value] = (acc[value] || 0) + 1;
+            return acc;
+        }, {});
+        const dominantRate = numericAnswers.length
+            ? Math.max(...Object.values(counts)) / numericAnswers.length
+            : 0;
+
+        const consistency = this.clampScore(100 - avgDelta * 12 - extremeRate * 34 - Math.max(0, dominantRate - 0.68) * 42);
+        const answeredRate = answers.length / totalQuestions;
+        const coherence = this.clampScore(100 - extremeRate * 58 - Math.max(0, 0.78 - answeredRate) * 60 - rapidRate * 22);
+        const reliability = this.clampScore((speed * 0.24) + (consistency * 0.3) + (coherence * 0.34) + (answeredRate * 100 * 0.12));
+
+        return {
+            speed,
+            consistency,
+            coherence,
+            reliability,
+            classification: reliability >= 78 ? 'Alta' : reliability >= 56 ? 'Media' : 'Baja'
+        };
+    }
+
+    clampScore(value) {
+        return Math.max(0, Math.min(100, Math.round(value)));
+    }
+
+    downloadPDF() { alert('PDF export'); }
+    copyCVSkills() { alert('Copy skills'); }
+    openLinkedIn() { alert('LinkedIn'); }
+
+    renderComparativeChart() {
+        if (!window.Analytics || !window.ChartBuilder) return;
+
+        const field = document.getElementById('groupBySelect')?.value || 'country';
+        const groupedData = window.Analytics.prepareComparativeData(field);
+        const canvas = document.getElementById('comparativeRadar');
+        const stats = window.Analytics.getSummaryStats();
+
+        if (canvas) {
+            window.ChartBuilder.comparativeRadarChart(canvas, groupedData);
+        }
+
+        const totalEl = document.getElementById('statTotal');
+        const groupsEl = document.getElementById('statGroups');
+        const updateEl = document.getElementById('statLastUpdate');
+
+        if (totalEl) totalEl.textContent = stats.totalResults;
+        if (groupsEl) groupsEl.textContent = Object.keys(groupedData).length;
+        if (updateEl) updateEl.textContent = new Date().toLocaleDateString('es-ES');
+    }
+
+    exportComparativeData() {
+        const field = document.getElementById('groupBySelect')?.value || 'country';
+        window.Analytics?.exportComparativeAsCSV(field);
+    }
+
+    exportAsJSON() {
+        window.Analytics?.exportAsJSON();
+    }
+
+    getDimensionLabel(key) {
+        return this.state.scoringConfig?.dimensions?.[key] || key;
+    }
+
+    escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[char]);
+    }
+
+    syncHashState() {
+        window.location.hash = `#${this.state.currentScreen}`;
+    }
+
+    announceScreenToAccessibility(screen) {
+        console.log('Screen:', screen);
     }
 }
 
-// Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    new ConflictSyncApp();
+    window.appInstance = new ConflictSyncApp();
 });

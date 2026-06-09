@@ -1,175 +1,312 @@
-// Scoring Logic
-class Scoring {
-    static calculate(answers, questions, scoringRules, profiles) {
-        const profileScores = {
-            mediador: 0,
-            colaborativo: 0,
-            conciliador: 0,
-            dominante: 0,
-            competitivo: 0,
-            evitativo: 0
-        };
+// ConflictSync Nexus 2026 - Modular Variable Scoring Engine (HARDENED)
 
-        // Calculate scores
-        Object.entries(answers).forEach(([qIndex, answer]) => {
-            const q = questions[qIndex];
-            if (!q) return;
-
-            const rule = scoringRules[`Q${parseInt(qIndex) + 1}`];
-            if (!rule || !rule[answer]) return;
-
-            const profileMap = rule[answer];
-            Object.entries(profileMap).forEach(([profile, points]) => {
-                if (profileScores.hasOwnProperty(profile)) {
-                    profileScores[profile] += points;
-                }
-            });
-        });
-
-        // Normalize
-        const normalized = this.normalize(profileScores);
-
-        // Global Index
-        const globalIndex = this.calculateGlobalIndex(normalized);
-
-        // Primary Profile
-        const primaryProfile = this.getPrimaryProfile(profileScores);
-        const secondaryProfile = this.getSecondaryProfile(profileScores, primaryProfile);
-
-        // Classification
-        const classification = this.classify(globalIndex);
-
-        // Percentiles (mock)
-        const percentiles = this.calculatePercentiles(normalized);
-
-        // Strengths
-        const strengths = this.getStrengths(primaryProfile, profiles);
-
-        // Soft Skills
-        const softSkills = this.getSoftSkills(primaryProfile, profiles);
-
-        // Interpretation
-        const interpretation = profiles[primaryProfile]?.interpretation || '';
-        const detailedInterpretation = profiles[primaryProfile]?.detailedInterpretation || '';
-
-        return {
-            primaryProfile,
-            secondaryProfile,
-            globalIndex,
-            classification,
-            classificationDescription: this.getClassificationDescription(globalIndex),
-            profiles: normalized,
-            percentiles,
-            strengths,
-            softSkills,
-            interpretation,
-            detailedInterpretation,
-            consistency: this.validateConsistency(answers, questions)
-        };
+const ScoringEngine = {
+  calculateScores(answers = [], questions = [], config = {}) {
+    if (!Array.isArray(questions) || questions.length === 0) {
+      console.error('[ScoringEngine] Empty question dataset');
+      return this.getFallbackPayload();
     }
 
-    static normalize(scores) {
-        const maxScore = 100; // Adjust based on actual max possible
-        const normalized = {};
+    const baseDimensions =
+      config.dimensions && Object.keys(config.dimensions).length
+        ? config.dimensions
+        : this.extractDimensionsFromQuestions(questions);
 
-        Object.entries(scores).forEach(([profile, score]) => {
-            normalized[profile] = Math.min(Math.round((score / maxScore) * 100), 100);
-        });
+    const dimensionTotals = {};
+    const dimensionMaxPossible = {};
+    const dimensionMinPossible = {};
 
-        return normalized;
+    Object.keys(baseDimensions).forEach(dim => {
+      dimensionTotals[dim] = 0;
+      dimensionMaxPossible[dim] = 0;
+      dimensionMinPossible[dim] = 0;
+    });
+
+    let answeredCount = 0;
+
+    questions.forEach((q, index) => {
+      const answer = answers[index];
+      if (answer === undefined || answer === null || answer === '') return;
+
+      const dimension = q.dimension || q.category;
+      if (!dimension) return;
+
+      if (dimensionTotals[dimension] === undefined) {
+        dimensionTotals[dimension] = 0;
+        dimensionMaxPossible[dimension] = 0;
+        dimensionMinPossible[dimension] = 0;
+      }
+
+      const type = this.normalizeQuestionType(q.type);
+
+      if (type === 'scale') {
+        const value = Number(answer);
+        if (!Number.isFinite(value)) return;
+
+        answeredCount++;
+        dimensionTotals[dimension] += value;
+        dimensionMinPossible[dimension] += 1;
+        dimensionMaxPossible[dimension] += 5;
+      }
+
+      if (type === 'multiple' || type === 'scenario') {
+        const weightMap = q.weights || {};
+        const score = weightMap[answer] ?? 0;
+
+        answeredCount++;
+        dimensionTotals[dimension] += score;
+
+        const options = Array.isArray(q.options)
+          ? q.options
+          : Object.keys(q.options || {});
+
+        const weights = options.map(opt => weightMap[opt] ?? 0);
+
+        dimensionMinPossible[dimension] += weights.length
+          ? Math.min(...weights)
+          : 0;
+
+        dimensionMaxPossible[dimension] += weights.length
+          ? Math.max(...weights)
+          : 0;
+      }
+    });
+
+    const computedDimensions = {};
+    let globalSum = 0;
+    let dimCount = 0;
+
+    Object.keys(dimensionTotals).forEach(dim => {
+      const raw = dimensionTotals[dim];
+      const max = dimensionMaxPossible[dim];
+      const min = dimensionMinPossible[dim];
+
+      let relative = 50;
+
+      if (max > min) {
+        relative = ((raw - min) / (max - min)) * 100;
+      }
+
+      relative = Math.max(0, Math.min(100, Math.round(relative)));
+
+      computedDimensions[dim] = {
+        rawScore: raw,
+        maxPossible: max,
+        minPossible: min,
+        relativeScore: relative
+      };
+
+      globalSum += relative;
+      dimCount++;
+    });
+
+    const globalIndex = dimCount
+      ? Math.round(globalSum / dimCount)
+      : 0;
+
+    const canonicalDimensions = Object.keys(DIMENSION_SCHEMA)
+      .sort((a, b) => DIMENSION_SCHEMA[a].order - DIMENSION_SCHEMA[b].order)
+      .map(key => ({
+        key,
+        label: DIMENSION_SCHEMA[key].label,
+        ...(computedDimensions[key] || {
+          rawScore: 0,
+          maxPossible: 0,
+          minPossible: 0,
+          relativeScore: 0
+        })
+      }));
+
+    const profile = this.determineProfileAffinity(
+      computedDimensions,
+      config.profiles || {}
+    );
+
+    return {
+      testTierMode: this.inferTier(questions.length),
+      questionsServed: questions.length,
+      questionsAnswered: answeredCount,
+      globalIndex,
+      dimensions: computedDimensions,
+      canonicalDimensions,
+      primaryProfile: profile,
+      timestamp: Date.now()
+    };
+  },
+
+  // -----------------------------
+  // ⏱ RESPONSE SPEED ANALYTICS
+  // -----------------------------
+  evaluateResponseSpeed(startTime, endTime = Date.now(), config = {}) {
+    if (!startTime || typeof startTime !== 'number') {
+      return {
+        isTooFast: false,
+        elapsedMs: 0,
+        minRequiredMs: 2000,
+        severity: 'none'
+      };
     }
 
-    static calculateGlobalIndex(normalized) {
-        const positive = normalized.mediador + normalized.colaborativo + normalized.conciliador;
-        const negative = normalized.evitativo;
-        const competitive = (normalized.dominante + normalized.competitivo) / 2;
+    const elapsedMs = endTime - startTime;
+    const minRequiredMs = 2000;
+    const mode = config.mode || 'advanced';
 
-        const index = (positive + competitive - negative) / 3;
-        return Math.round(Math.max(0, Math.min(100, index)));
+    const isTooFast = elapsedMs < minRequiredMs;
+
+    if (mode === 'essential') {
+      return {
+        isTooFast,
+        elapsedMs,
+        minRequiredMs,
+        severity: isTooFast ? 'warning' : 'none'
+      };
     }
 
-    static getPrimaryProfile(scores) {
-        return Object.keys(scores).reduce((a, b) => 
-            scores[a] > scores[b] ? a : b
-        );
+    return {
+      isTooFast,
+      elapsedMs,
+      minRequiredMs,
+      severity: isTooFast ? 'violation' : 'none'
+    };
+  },
+
+  normalizeQuestionType(type) {
+    if (!type) return 'scale';
+    const t = String(type).toLowerCase();
+
+    if (t.includes('scale')) return 'scale';
+    if (t.includes('scenario')) return 'scenario';
+    if (t.includes('multiple') || t.includes('choice')) return 'multiple';
+
+    return t;
+  },
+
+  extractDimensionsFromQuestions(questions) {
+    const dims = {};
+    questions.forEach(q => {
+      const d = q.dimension || q.category;
+      if (d) dims[d] = true;
+    });
+    return dims;
+  },
+
+  inferTier(length) {
+    if (length <= 20) return 'essential';
+    if (length <= 40) return 'advanced';
+    return 'premium';
+  },
+
+  determineProfileAffinity(computedDimensions, availableProfiles) {
+    const profiles = availableProfiles || {};
+    const keys = Object.keys(profiles);
+
+    if (!keys.length) {
+      return {
+        id: 'generic',
+        name: 'Perfil Balanceado',
+        description: 'Enfoque adaptativo genérico.',
+        affinityScore: 50
+      };
     }
 
-    static getSecondaryProfile(scores, primary) {
-        const filtered = Object.entries(scores)
-            .filter(([p]) => p !== primary)
-            .sort((a, b) => b[1] - a[1]);
+    const dimensionProfileMap = {
+      cooperacion: 'conciliador',
+      colaboracion: 'colaborativo',
+      negociacion: 'mediador',
+      empatia: 'conciliador',
+      asertividad: 'dominante',
+      regulacion_emocional: 'mediador',
+      evitacion: 'evitativo',
+      competitividad: 'competitivo',
+      dominancia: 'dominante'
+    };
 
-        return filtered.length > 0 ? filtered[0][0] : null;
+    const hasBenchmarks = keys.some(k => profiles[k]?.benchmarks);
+
+    if (!hasBenchmarks) {
+      const entries = Object.entries(computedDimensions || {});
+      const strongest = entries.sort((a, b) => b[1].relativeScore - a[1].relativeScore)[0];
+      const profileKey = dimensionProfileMap[strongest?.[0]] || keys[0];
+      const profile = profiles[profileKey] || profiles[keys[0]];
+
+      return {
+        id: profileKey,
+        name: profile.name || this.formatProfileName(profileKey),
+        interpretation: profile.interpretation || '',
+        description: profile.detailedInterpretation || profile.description || '',
+        affinityScore: strongest ? strongest[1].relativeScore : 50,
+        strengths: profile.strengths || [],
+        softSkills: profile.softSkills || [],
+        benchmarks: {}
+      };
     }
 
-    static classify(index) {
-        if (index >= 81) return 'Dominante/Competitivo';
-        if (index >= 61) return 'Mediador Estratégico';
-        if (index >= 41) return 'Colaborativo';
-        if (index >= 21) return 'Conciliador';
-        return 'Muy Evitativo';
-    }
+    let best = null;
+    let bestScore = -1;
 
-    static getClassificationDescription(index) {
-        const descriptions = {
-            'Dominante/Competitivo': 'Liderazgo decidido, orientado a resultados y confrontación directa',
-            'Mediador Estratégico': 'Equilibrio entre objetivos e interpersonal, excelente mediación',
-            'Colaborativo': 'Enfoque cooperativo y consenso, sinergia de equipo',
-            'Conciliador': 'Prioridad en armonía, empatía y preservación relacional',
-            'Muy Evitativo': 'Tendencia a reducir confrontación y tensión'
-        };
+    keys.forEach(key => {
+      const profile = profiles[key];
+      if (!profile?.benchmarks) return;
 
-        const classification = this.classify(index);
-        return descriptions[classification] || '';
-    }
+      let sum = 0;
+      let count = 0;
 
-    static calculatePercentiles(normalized) {
-        // Mock percentiles based on normalized scores
-        return {
-            'Mediación': Math.round(normalized.mediador * 0.9 + 10),
-            'Colaboración': Math.round(normalized.colaborativo * 0.95),
-            'Dominancia': Math.round(normalized.dominante * 0.85),
-            'Empatía': Math.round(normalized.conciliador * 0.92),
-            'Competitividad': Math.round(normalized.competitivo * 0.88),
-            'Evitación': Math.round((100 - normalized.evitativo) * 0.9)
-        };
-    }
+      Object.keys(profile.benchmarks).forEach(dim => {
+        if (!computedDimensions[dim]) return;
 
-    static getStrengths(primaryProfile, profiles) {
-        const profileData = profiles[primaryProfile] || {};
-        return profileData.strengths || [
-            { title: 'Adaptabilidad', description: 'Flexibilidad en diferentes contextos interpersonales' },
-            { title: 'Comunicación', description: 'Claridad y efectividad en la expresión' },
-            { title: 'Inteligencia Emocional', description: 'Comprensión y regulación de emociones' }
-        ];
-    }
+        const actual = computedDimensions[dim].relativeScore;
+        const target = profile.benchmarks[dim];
 
-    static getSoftSkills(primaryProfile, profiles) {
-        const profileData = profiles[primaryProfile] || {};
-        return profileData.softSkills || [
-            'Liderazgo',
-            'Negociación',
-            'Mediación',
-            'Empatía',
-            'Comunicación',
-            'Resolución de conflictos'
-        ];
-    }
+        sum += 100 - Math.abs(actual - target);
+        count++;
+      });
 
-    static validateConsistency(answers, questions) {
-        // Check mirror questions for consistency
-        const mirrorPairs = [
-            [26, 27], [28, 29], [30, 31], [32, 33], [34, 35], [36, 37]
-        ];
+      const score = count ? sum / count : 0;
 
-        let consistencyScore = 100;
-        mirrorPairs.forEach(([q1, q2]) => {
-            if (answers[q1] && answers[q2]) {
-                const diff = Math.abs(answers[q1] - (6 - answers[q2]));
-                consistencyScore -= diff * 3;
-            }
-        });
+      if (score > bestScore) {
+        bestScore = score;
+        best = { key, profile };
+      }
+    });
 
-        return Math.max(0, consistencyScore);
-    }
+    const fallback = best?.profile || Object.values(profiles)[0];
+
+    return {
+      id: best?.key || fallback.id,
+      name: fallback.name || this.formatProfileName(best?.key || fallback.id),
+      interpretation: fallback.interpretation || '',
+      description: fallback.detailedInterpretation || fallback.description || '',
+      affinityScore: Math.round(bestScore > 0 ? bestScore : 0),
+      strengths: fallback.strengths || [],
+      softSkills: fallback.softSkills || [],
+      benchmarks: fallback.benchmarks || {}
+    };
+  },
+
+  formatProfileName(key = 'perfil') {
+    return String(key)
+      .replace(/[_-]+/g, ' ')
+      .replace(/\b\w/g, c => c.toUpperCase());
+  },
+
+  getFallbackPayload() {
+    return {
+      testTierMode: 'unknown',
+      questionsServed: 0,
+      questionsAnswered: 0,
+      globalIndex: 0,
+      dimensions: {},
+      primaryProfile: {
+        id: 'error',
+        name: 'Data Unloaded',
+        description: 'No se pudo procesar la matriz analítica.',
+        affinityScore: 0
+      },
+      timestamp: Date.now()
+    };
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.ScoringEngine = ScoringEngine;
 }

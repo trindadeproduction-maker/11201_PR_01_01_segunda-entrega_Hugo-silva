@@ -1,0 +1,376 @@
+[
+  {
+    "id": "A01",
+    "question": "En un desacuerdo de equipo, priorizo mantener la armonía del grupo por encima de defender mi punto de vista personal.",
+    "type": "scale",
+    "dimension": "cooperacion",
+    "scaleLabels": ["Falso", "Rara vez", "A veces", "Frecuentemente", "Totalmente"]
+  },
+  {
+    "id": "A02",
+    "question": "Prefiero posponer una discusión difícil si intuyo que los ánimos están demasiado encendidos.",
+    "type": "scale",
+    "dimension": "evitacion",
+    "scaleLabels": ["Casi nunca", "Pocas veces", "Neutral", "Seguido", "Siempre"]
+  },
+  {
+    "id": "A03",
+    "question": "Cuando defiendo una idea, insisto firmemente hasta que los demás comprenden la validez de mi postura.",
+    "type": "scale",
+    "dimension": "asertividad",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "A menudo", "Completamente"]
+  },
+  {
+    "id": "A04",
+    "question": "Busco activamente un punto intermedio donde ambas partes cedan un poco para cerrar el conflicto rápido.",
+    "type": "scale",
+    "dimension": "negociacion",
+    "scaleLabels": ["Falso", "Poco", "Moderado", "Bastante", "Totalmente"]
+  },
+  {
+    "id": "A05",
+    "question": "Me resulta sencillo ponerme en el lugar del otro, incluso cuando sus argumentos me parecen incorrectos.",
+    "type": "scale",
+    "dimension": "empatia",
+    "scaleLabels": ["Muy difícil", "Algo difícil", "Neutral", "Fácil", "Muy fácil"]
+  },
+  {
+    "id": "A06",
+    "question": "En una confrontación directa, tiendo a alterar mi tono de voz o mostrar signos visibles de tensión.",
+    "type": "scale",
+    "dimension": "regulacion_emocional",
+    "scaleLabels": ["Siempre", "A menudo", "A veces", "Rara vez", "Nunca"]
+  },
+  {
+    "id": "A07",
+    "question": "Considero que un conflicto es una oportunidad excelente para innovar y mejorar procesos internos.",
+    "type": "scale",
+    "dimension": "colaboracion",
+    "scaleLabels": ["En desacuerdo", "Poco de acuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": "A08",
+    "question": "Si alguien me contradice con firmeza en público, mi primera reacción instintiva es ponerme a la defensiva.",
+    "type": "scale",
+    "dimension": "regulacion_emocional",
+    "scaleLabels": ["Totalmente", "Bastante", "A veces", "Poco", "Casi nunca"]
+  },
+  {
+    "id": "A09",
+    "question": "Acepto soluciones rápidas aunque no corrijan el problema de fondo, con tal de disipar la tensión laboral.",
+    "type": "scale",
+    "dimension": "evitacion",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "Casi siempre", "Siempre"]
+  },
+  {
+    "id": "A10",
+    "question": "Expreso mis desacuerdos con claridad y respeto, sin importar la jerarquía de mi interlocutor.",
+    "type": "scale",
+    "dimension": "asertividad",
+    "scaleLabels": ["Falso", "Poco reflejado", "Neutral", "Bastante", "Exacto"]
+  },
+  {
+    "id": "A11",
+    "question": "Ceder en mis demandas no me genera frustración si el beneficio colectivo es evidente.",
+    "type": "scale",
+    "dimension": "cooperacion",
+    "scaleLabels": ["Muy en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": "A12",
+    "question": "Disfruto liderar el proceso de lluvia de ideas para encontrar salidas creativas mutuas en crisis de equipo.",
+    "type": "scale",
+    "dimension": "colaboracion",
+    "scaleLabels": ["Nada parecido", "Poco", "Algo", "Mucho", "Es mi estilo"]
+  },
+  {
+    "id": "A13",
+    "question": "Dividir las diferencias equitativamente (50/50) es siempre mi estrategia inicial en un regateo.",
+    "type": "scale",
+    "dimension": "negociacion",
+    "scaleLabels": ["Falso", "Rara vez", "A veces", "Frecuentemente", "Totalmente"]
+  },
+  {
+    "id": "A14",
+    "question": "Escucho activamente e investigo los motivos ocultos del malestar de mi contraparte antes de proponer algo.",
+    "type": "scale",
+    "dimension": "empatia",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "Casi siempre", "Siempre"]
+  },
+  {
+    "id": "A15",
+    "question": "Prefiero que un tercero neutral tome la decisión final si un debate interno dura más de una hora.",
+    "type": "scale",
+    "dimension": "evitacion",
+    "scaleLabels": ["No me identifica", "Poco", "Neutral", "Bastante", "Totalmente"]
+  },
+  {
+    "id": "A16",
+    "question": "Mantengo mi objetividad analítica fija en los datos aun cuando la contraparte recurre a ataques personales.",
+    "type": "scale",
+    "dimension": "regulacion_emocional",
+    "scaleLabels": ["Imposible", "Difícil", "A veces", "Logrado", "Siempre dominado"]
+  },
+  {
+    "id": "A17",
+    "question": "Me aseguro de que todas las partes expresen sus opiniones antes de dar por cerrado un acuerdo técnico.",
+    "type": "scale",
+    "dimension": "colaboracion",
+    "scaleLabels": ["Falso", "Pocas veces", "A veces", "Casi siempre", "Totalmente cierto"]
+  },
+  {
+    "id": "A18",
+    "question": "Hago valer mi autoridad o conocimiento técnico experto si veo que la parálisis por análisis frena el proyecto.",
+    "type": "scale",
+    "dimension": "asertividad",
+    "scaleLabels": ["Nunca", "Rara vez", "A veces", "Frecuentemente", "Siempre"]
+  },
+  {
+    "id": "A19",
+    "question": "Me adapto con agilidad a las peticiones del cliente interno, sacrificando mis tiempos si es necesario.",
+    "type": "scale",
+    "dimension": "cooperacion",
+    "scaleLabels": ["Nada de acuerdo", "Poco", "Neutral", "De acuerdo", "Totalmente"]
+  },
+  {
+    "id": "A20",
+    "question": "Considero que una negociación exitosa implica necesariamente que ambas partes cedan pretensiones originales.",
+    "type": "scale",
+    "dimension": "negociacion",
+    "scaleLabels": ["En desacuerdo", "Parcialmente", "Neutral", "De acuerdo", "Muy de acuerdo"]
+  },
+  {
+    "id": "A21",
+    "dimension": "asertividad",
+    "type": "scenario",
+    "question": "Un compañero clave entrega tarde sus reportes retrasando tu flujo. ¿Cómo actúas?",
+    "options": {
+      "A": "Le envías una alerta formal con copia al supervisor de manera directa.",
+      "B": "Conversas en privado de inmediato indicando el impacto exacto en horas y buscas soluciones.",
+      "C": "Asumes el retraso y trabajas horas extra para evitar tensiones de pasillo.",
+      "D": "Esperas a la reunión general para exponer que el retraso del proyecto es externo."
+    },
+    "weights": { "A": 3, "B": 5, "C": 1, "D": 2 }
+  },
+  {
+    "id": "A22",
+    "dimension": "regulacion_emocional",
+    "type": "scenario",
+    "question": "Durante una presentación, un directivo critica duramente una métrica tuya frente a todos. Tu reacción es:",
+    "options": {
+      "A": "Interrumpir inmediatamente argumentando por qué su perspectiva es errónea.",
+      "B": "Sentir frustración profunda y guardar silencio durante el resto de la sesión.",
+      "C": "Escuchar con calma, tomar notas y responder apoyándote en datos empíricos al terminar.",
+      "D": "Aceptar el error de inmediato de manera sumisa para desactivar la atención."
+    },
+    "weights": { "A": 2, "B": 1, "C": 5, "D": 3 }
+  },
+  {
+    "id": "A23",
+    "dimension": "colaboracion",
+    "type": "scenario",
+    "question": "Dos desarrolladores de tu equipo defienden arquitecturas de software totalmente incompatibles. ¿Qué haces?",
+    "options": {
+      "A": "Eliges la opción del ingeniero con mayor antigüedad para ahorrar tiempo operativo.",
+      "B": "Organizas una mesa técnica para combinar las ventajas de ambos enfoques en un nuevo modelo híbrido.",
+      "C": "Les pides que decidan mediante votación aleatoria o al azar.",
+      "D": "Delegas la decisión completa a un departamento externo ajeno a la fricción."
+    },
+    "weights": { "A": 3, "B": 5, "C": 2, "D": 1 }
+  },
+  {
+    "id": "A24",
+    "dimension": "negociacion",
+    "type": "scenario",
+    "question": "El presupuesto asignado a tu departamento cae un 20%. Debes renegociar las metas anuales. Tu enfoque principal es:",
+    "options": {
+      "A": "Exigir de manera intransigente la devolución del dinero alegando inviabilidad absoluta.",
+      "B": "Reducir proporcionalmente el alcance de los entregables ofreciendo opciones alternativas factibles.",
+      "C": "Aceptar el recorte callado y presionar al equipo para rendir el doble bajo las mismas metas.",
+      "D": "Buscar aliados políticos en otras áreas para presionar y revertir la orden corporativa."
+    },
+    "weights": { "A": 2, "B": 5, "C": 1, "D": 3 }
+  },
+  {
+    "id": "A25",
+    "dimension": "empatia",
+    "type": "scenario",
+    "question": "Un subordinado directo muestra una caída drástica de rendimiento repentina. ¿Cuál es tu abordaje?",
+    "options": {
+      "A": "Iniciar un proceso formal de amonestación escrita basado en KPIs.",
+      "B": "Ignorar la situación asumiendo que es una racha personal temporal que pasará sola.",
+      "C": "Reunirte uno a uno para entender si existen factores del entorno o personales bloqueándolo.",
+      "D": "Redistribuir sus tareas críticas a otros compañeros sin hablar con él primero."
+    },
+    "weights": { "A": 3, "B": 2, "C": 5, "D": 1 }
+  },
+  {
+    "id": "A26",
+    "dimension": "evitacion",
+    "type": "scenario",
+    "question": "Notas que existe un ambiente enrarecido y rumores cruzados entre dos líderes con los que colaboras. Tú eliges:",
+    "options": {
+      "A": "Mantenerte completamente al margen enfocándote exclusivamente en tus tareas.",
+      "B": "Facilitar discretamente un espacio neutral de café para ventilar los puntos de fricción.",
+      "C": "Comentar el rumor con otros colegas para medir la temperatura organizacional.",
+      "D": "Tomar partido abiertamente por el líder que consideras más razonable."
+    },
+    "weights": { "A": 2, "B": 5, "C": 1, "D": 3 }
+  },
+  {
+    "id": "A27",
+    "dimension": "cooperacion",
+    "type": "scenario",
+    "question": "Un colega te pide ayuda urgente con una entrega que no te corresponde, justo cuando estás cerrando tu día. ¿Qué haces?",
+    "options": {
+      "A": "Negarte tajantemente explicando que tus horas contratadas ya finalizaron.",
+      "B": "Ayudarlo sin límites, retrasando tus propios pendientes personales de la semana.",
+      "C": "Evaluar el impacto crítico y apoyarlo un máximo de 30 minutos coordinando el resto mañana.",
+      "D": "Decirle que sí, pero delegar la tarea de inmediato en un asistente de tu equipo."
+    },
+    "weights": { "A": 2, "B": 4, "C": 5, "D": 1 }
+  },
+  {
+    "id": "A28",
+    "dimension": "asertividad",
+    "type": "scenario",
+    "question": "En una mesa directiva, proponen una estrategia comercial que sabes inviable por experiencia previa. ¿Cómo reaccionas?",
+    "options": {
+      "A": "Callar para no generar incomodidad ante el comité ejecutivo.",
+      "B": "Solicitar la palabra y exponer con datos históricos los riesgos precisos junto a una alternativa.",
+      "C": "Calificar la propuesta de absurda de inmediato en tono sarcástico.",
+      "D": "Aprobar la idea en público y criticarla después de manera informal en los pasillos."
+    },
+    "weights": { "A": 1, "B": 5, "C": 2, "D": 1 }
+  },
+  {
+    "id": "A29",
+    "dimension": "regulacion_emocional",
+    "type": "scenario",
+    "question": "Un cliente llama insultando y gritando por un error en la plataforma. Tu conducta es:",
+    "options": {
+      "A": "Responder con el mismo tono de voz para frenar su falta de respeto.",
+      "B": "Colgar la llamada de inmediato sin dar explicaciones.",
+      "C": "Mantener un tono pausado y firme, validar su molestia y reconducir la conversación a la solución técnica.",
+      "D": "Pedir disculpas desmesuradas de forma sumisa asumiendo culpas que no te corresponden."
+    },
+    "weights": { "A": 1, "B": 2, "C": 5, "D": 3 }
+  },
+  {
+    "id": "A30",
+    "dimension": "colaboracion",
+    "type": "scenario",
+    "question": "Para resolver un cuello de botella logístico, tu equipo propone ideas muy diversas. Tu rol se enfoca en:",
+    "options": {
+      "A": "Imponer la idea que tú consideras mejor para avanzar sin rodeos.",
+      "B": "Sintetizar los mejores componentes de cada idea en un plan integrado unánime.",
+      "C": "Dejar que el equipo debata indefinidamente hasta que lleguen a un consenso espontáneo.",
+      "D": "Adoptar la solución que requiera el menor esfuerzo de implementación técnica."
+    },
+    "weights": { "A": 3, "B": 5, "C": 2, "D": 2 }
+  },
+  {
+    "id": "A31",
+    "dimension": "negociacion",
+    "type": "scenario",
+    "question": "Estás cerrando un contrato con un proveedor clave que exige términos de pago rígidos e incómodos. Buscas:",
+    "options": {
+      "A": "Romper relaciones inmediatamente y buscar alternativas en el mercado.",
+      "B": "Aceptar todas sus condiciones para no dilatar el inicio operativo.",
+      "C": "Ofrecer un esquema de pagos escalonado ligado a hitos de cumplimiento auditables.",
+      "D": "Firmar el acuerdo con la intención oculta de renegociar las cláusulas a mitad de año."
+    },
+    "weights": { "A": 2, "B": 3, "C": 5, "D": 1 }
+  },
+  {
+    "id": "A32",
+    "dimension": "empatia",
+    "type": "scenario",
+    "question": "Un miembro de tu equipo comete un error grave por falta de atención que afecta a un cliente. Tu primera acción es:",
+    "options": {
+      "A": "Reprenderlo públicamente para enviar una señal clara de exigencia al resto.",
+      "B": "Resolver la contingencia con el cliente y luego analizar con el empleado el origen del descuido.",
+      "C": "Asumir la culpa ante el cliente ocultando por completo la identidad del responsable.",
+      "D": "Asignar el error al equipo en general sin particularizar en nadie."
+    },
+    "weights": { "A": 1, "B": 5, "C": 3, "D": 2 }
+  },
+  {
+    "id": "A33",
+    "dimension": "evitacion",
+    "type": "scenario",
+    "question": "Surge una tensión evidente entre tú y tu supervisor directo por la asignación de objetivos. Tú decides:",
+    "options": {
+      "A": "Solicitar una reunión uno a uno estructurada para revisar las expectativas mutuas de forma clara.",
+      "B": "Evitar cruzar palabras fuera de lo estrictamente operativo y buscar activamente ofertas de empleo fuera.",
+      "C": "Elevar una queja formal directa a Recursos Humanos sin hablar antes con él.",
+      "D": "Adaptarte ciegamente mostrando conformidad externa mientras acumulas frustración."
+    },
+    "weights": { "A": 5, "B": 2, "C": 2, "D": 1 }
+  },
+  {
+    "id": "A34",
+    "dimension": "cooperacion",
+    "type": "scenario",
+    "question": "Un proyecto interdepartamental requiere que tu área comparta datos confidenciales de forma segura. ¿Cuál es tu postura?",
+    "options": {
+      "A": "Bloquear la entrega de datos escudándote en políticas rígidas internas.",
+      "B": "Facilitar los accesos de inmediato de manera abierta y sin verificar los protocolos.",
+      "C": "Establecer un canal seguro de gobernanza de datos que sirva al proyecto sin comprometer la seguridad.",
+      "D": "Entregar la información tarde y de forma incompleta para ralentizar el proceso sin confrontar."
+    },
+    "weights": { "A": 3, "B": 3, "C": 5, "D": 1 }
+  },
+  {
+    "id": "A35",
+    "dimension": "asertividad",
+    "type": "scenario",
+    "question": "Durante una sesión de planificación, un par interrumpe constantemente tus intervenciones de forma sistemática. ¿Qué haces?",
+    "options": {
+      "A": "Permanecer en silencio y dejar de aportar ideas en la sesión.",
+      "B": "Esperar a que termine de hablar, indicar con firmeza y calma que deseas concluir tu punto y continuar.",
+      "C": "Levantar la voz de forma agresiva para imponer tu derecho de turno.",
+      "D": "Enviar un mensaje molesto por canales internos privados al finalizar la reunión."
+    },
+    "weights": { "A": 1, "B": 5, "C": 2, "D": 2 }
+  },
+  {
+    "id": "A36",
+    "dimension": "regulacion_emocional",
+    "type": "scenario",
+    "question": "El despliegue de una funcionalidad crítica falla a producción el viernes por la tarde. El ambiente está cargado. Tu actitud es:",
+    "options": {
+      "A": "Buscar culpables de inmediato en el historial de código para deslindar responsabilidades.",
+      "B": "Focalizar la energía del equipo en el rollback de emergencia, manteniendo la calma y ordenando pasos.",
+      "C": "Abandonar la oficina alegando que tu horario terminó y apagar el teléfono.",
+      "D": "Entrar en pánico manifestando en voz alta que el proyecto está completamente arruinado."
+    },
+    "weights": { "A": 2, "B": 5, "C": 1, "D": 1 }
+  },
+  {
+    "id": "A37",
+    "dimension": "colaboracion",
+    "type": "scenario",
+    "question": "Un cliente interno solicita un cambio de alcance radical que beneficia el negocio pero destruye tu planificación. Abordas el reto:",
+    "options": {
+      "A": "Rechazando el cambio rotundamente amparado en el contrato inicial firmado.",
+      "B": "Rediseñando conjuntamente el backlog en una sesión estratégica para encajar el valor sin quebrar al equipo.",
+      "C": "Aceptando el cambio sin protestar, provocando el colapso operativo de tus ingenieros.",
+      "D": "Aceptando el cambio pero alargando los plazos de entrega finales de forma unilateral."
+    },
+    "weights": { "A": 2, "B": 5, "C": 2, "D": 1 }
+  },
+  {
+    "id": "A38",
+    "dimension": "negociacion",
+    "type": "scenario",
+    "question": "Dos proveedores clave te ofrecen servicios similares con ventajas cruzadas distintas. Tu estrategia es:",
+    "options": {
+      "A": "Elegir uno al azar para evitar perder el tiempo analizando variables complejas.",
+      "B": "Utilizar las ofertas cruzadas de forma transparente para negociar mejoras en los puntos débiles de ambos.",
+      "C": "Presionar a ambos de forma agresiva hasta que uno de ellos reduzca sus márgenes por debajo del costo.",
+      "D": "Contratar a ambos de forma parcial, duplicando los costos operativos de control del departamento."
+    },
+    "weights": { "A": 2, "B": 5, "C": 2, "D": 1 }
+  }
+]

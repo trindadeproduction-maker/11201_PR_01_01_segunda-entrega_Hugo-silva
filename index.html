@@ -19,9 +19,10 @@
         <span class="orb orb-c"></span>
     </div>
 
+    <div id="questionValidation" hidden class="validation-message-container"></div>
+
     <main id="app" class="app-container"></main>
 
-    <!-- Welcome / Splash screen -->
     <template id="screen-welcome">
         <section class="screen screen-welcome" role="region" aria-labelledby="welcome-title">
             <div class="welcome-hero glass-panel">
@@ -40,14 +41,12 @@
 
                     <div class="hero-actions">
                         <button class="primary-button welcome-cta" data-action="go-conflictsync">¿QUÉ ES CONFLICTSYNC?</button>
-                        <button class="secondary-button" data-action="go-landing" style="margin-left:12px;">Entrar a Nexus</button>
                     </div>
                 </div>
             </div>
         </section>
     </template>
 
-    <!-- ConflictSync dedicated page -->
     <template id="screen-conflictsync">
         <section class="screen screen-conflictsync" role="region" aria-labelledby="conflict-title">
             <div class="conflict-shell glass-panel">
@@ -82,7 +81,7 @@
                 <div class="footer-actions">
                     <div class="button-group">
                         <button class="secondary-button" data-action="go-welcome">Volver</button>
-                        <button class="primary-button" data-action="go-landing">Ir a la página principal</button>
+                        <button class="primary-button" data-action="go-landing">Entrar a ConflictSync</button>
                     </div>
                 </div>
             </div>
@@ -115,12 +114,11 @@
         <section class="screen screen-intro">
             <div class="intro-shell glass-panel">
                 <div class="intro-brand">
-                    <img src="img/NTEC_05_logo_nexus_04.png" alt="Nexus icon" class="nexus-icon">
+                    <img src="img/NTEC_05_logo nexis.png" alt="Nexus icon" class="nexus-icon">
                 </div>
 
                 <div class="screen-header">
                     <div>
-                        <p class="screen-kicker">Paso 1</p>
                         <h2>Antes de empezar</h2>
                     </div>
                 </div>
@@ -164,7 +162,6 @@
                 </div>
 
                 <div class="footer-actions">
-                    <p class="tiny-copy">8 minutos • 38 preguntas • Interpretación estratégica</p>
                     <div class="button-group">
                         <button class="primary-button" data-action="go-landing">Anterior</button>
                         <button class="primary-button primary-button-right" data-action="go-benefits">Siguiente</button>
@@ -178,11 +175,10 @@
         <section class="screen screen-benefits">
             <div class="benefits-shell glass-panel">
                 <div class="intro-brand">
-                    <img src="img/NTEC_05_logo_nexus_04.png" alt="Nexus icon" class="nexus-icon">
+                    <img src="img/NTEC_05_logo nexis.png" alt="Nexus icon" class="nexus-icon">
                 </div>
                 <div class="screen-header">
                     <div>
-                        <p class="screen-kicker">Paso 2</p>
                         <h2>¿Qué obtienes?</h2>
                     </div>
                 </div>
@@ -219,10 +215,63 @@
                 </div>
 
                 <div class="footer-actions">
-                    <p class="tiny-copy">8-10 min • 38 preguntas</p>
                     <div class="button-group">
                         <button class="primary-button" data-action="go-intro">Anterior</button>
-                        <button class="primary-button primary-button-right" data-action="start-test">Siguiente</button>
+                        <button class="primary-button primary-button-right" data-action="go-test-selector">Seleccionar evaluación</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="screen-test-selector">
+        <section class="screen screen-test-selector">
+            <div class="test-selector-shell glass-panel">
+                <div class="selector-header">
+                    <h2>Selecciona tu evaluación</h2>
+                    <p class="intro-summary">Elige el nivel de profundidad y análisis que deseas realizar.</p>
+                </div>
+
+                <div class="tier-grid">
+                    <article class="tier-card tier-essential">
+                        <div class="tier-badge">PÚBLICO</div>
+                        <h3>Essential</h3>
+                        <p class="tier-description">Evaluación rápida para comprender tu estilo principal de resolución de conflictos.</p>
+                        <ul class="tier-features">
+                            <li>20 preguntas</li>
+                            <li>8-10 minutos</li>
+                        </ul>
+                        <button class="primary-button tier-button" data-action="select-essential">Comenzar Essential</button>
+                    </article>
+
+                    <article class="tier-card tier-advanced">
+                        <div class="tier-badge premium-badge">LOGIN REQUERIDO</div>
+                        <h3>Advanced</h3>
+                        <p class="tier-description">Evaluación profesional para recruiters, HR y liderazgo organizacional.</p>
+                        <ul class="tier-features">
+                            <li>38 preguntas</li>
+                            <li>15 minutos</li>
+                        </ul>
+                        <button class="primary-button tier-button" data-action="select-advanced">Acceder Advanced</button>
+                    </article>
+
+                    <article class="tier-card tier-premium">
+                        <div class="tier-badge enterprise-badge">ENTERPRISE IA</div>
+                        <h3>Premium</h3>
+                        <p class="tier-description">Talent Intelligence empresarial con benchmarking y análisis interpretativo avanzado.</p>
+                        <ul class="tier-features">
+                            <li>80 preguntas</li>
+                            <li>20-25 minutos</li>
+                            <li>People Analytics</li>
+                            <li>Benchmarking IA</li>
+                        </ul>
+                        <button class="primary-button tier-button" data-action="select-premium">Acceder Premium</button>
+                    </article>
+                </div>
+
+                <div class="footer-actions">
+                    <div class="button-group">
+                        <button class="secondary-button" data-action="go-benefits">Anterior</button>
                     </div>
                 </div>
             </div>
@@ -234,24 +283,30 @@
             <div class="test-shell glass-panel test-card">
                 <div class="test-top">
                     <div>
-                            <p class="screen-kicker">Pregunta <span id="progressTextInline">1</span> de <span id="progressTotalInline">40</span></p>
-                    <div class="test-exit">
-                        <button class="secondary-button ghost-button" data-action="confirm-exit" aria-label="Salir de la evaluación">Salir</button>
+                        <p class="screen-kicker">Pregunta <span id="progressTextInline">1</span> de <span id="progressTotalInline">40</span></p>
+                        <div class="test-exit">
+                            <button class="secondary-button ghost-button" data-action="confirm-exit" aria-label="Salir de la evaluación">Salir</button>
+                        </div>
                     </div>
-                </div>
 
-                <div class="progress-meta" aria-label="Progreso global" role="progressbar" aria-valuemin="1" aria-valuemax="40" aria-valuenow="1">
-                    <div class="progress-track" aria-hidden="true">
-                        <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-meta" aria-label="Progreso global" role="progressbar" aria-valuemin="1" aria-valuemax="40" aria-valuenow="1">
+                        <div class="progress-track" aria-hidden="true">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="question-copy" id="questionHint">Selecciona la opción que mejor describe tu reacción.</div>
-                <div class="question-card" id="questionBlock"></div>
+<div class="question-copy" id="questionHint">
+    Selecciona la opción que mejor describe tu reacción.
+</div>
 
-                <div class="test-actions">
-                    <button class="secondary-button" id="btnPrev" data-action="prev-question">Anterior</button>
-                    <button class="primary-button" id="btnNext" data-action="next-question">Siguiente</button>
+<!-- SPEED FOOTER (ADD HERE) -->
+<div id="questionSpeedFooter" class="speed-footer"></div>
+
+<div class="question-card" id="questionBlock"></div>
+                    <div class="test-actions">
+                        <button class="secondary-button" id="btnPrev" data-action="prev-question">Anterior</button>
+                        <button class="primary-button" id="btnNext" data-action="next-question">Siguiente</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -270,6 +325,7 @@
                 </div>
 
                 <div class="results-grid">
+                    <!-- Summary panel -->
                     <section class="summary-panel glass-panel">
                         <div class="profile-headline">
                             <div class="profile-icon" id="res-profile-icon">⚖️</div>
@@ -285,23 +341,108 @@
                         </div>
                     </section>
 
+                    <section class="psychometric-panel glass-panel">
+                        <div class="psychometric-orbit" aria-hidden="true"></div>
+                        <div class="section-heading psychometric-heading">
+                            <div>
+                                <p class="screen-kicker">Cognitive analytics</p>
+                                <h3>Validación Psicométrica</h3>
+                            </div>
+                            <div class="psychometric-status" id="psychometricStatus">Fiabilidad: --</div>
+                        </div>
+
+                        <div class="psychometric-grid" id="psychometricGrid">
+                            <article class="psychometric-metric" data-metric="speed">
+                                <div class="metric-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" role="img">
+                                        <path d="M25 4 9 27h12l-2 17 20-26H26l-1-14Z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span>Velocidad de respuesta</span>
+                                    <strong id="psy-speed">--%</strong>
+                                </div>
+                                <div class="metric-progress"><span id="psy-speed-bar"></span></div>
+                            </article>
+
+                            <article class="psychometric-metric" data-metric="consistency">
+                                <div class="metric-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" role="img">
+                                        <path d="M36 15a14 14 0 0 0-24 5"></path>
+                                        <path d="M12 20H5l5-7"></path>
+                                        <path d="M12 33a14 14 0 0 0 24-5"></path>
+                                        <path d="M36 28h7l-5 7"></path>
+                                        <circle cx="24" cy="24" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span>Consistencia del patrón</span>
+                                    <strong id="psy-consistency">--%</strong>
+                                </div>
+                                <div class="metric-progress"><span id="psy-consistency-bar"></span></div>
+                            </article>
+
+                            <article class="psychometric-metric" data-metric="coherence">
+                                <div class="metric-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" role="img">
+                                        <path d="M24 6 40 18v12L24 42 8 30V18L24 6Z"></path>
+                                        <path d="M24 6v36M8 18l16 12 16-12"></path>
+                                        <circle cx="24" cy="30" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span>Coherencia psicométrica</span>
+                                    <strong id="psy-coherence">--%</strong>
+                                </div>
+                                <div class="metric-progress"><span id="psy-coherence-bar"></span></div>
+                            </article>
+
+                            <article class="psychometric-metric" data-metric="reliability">
+                                <div class="metric-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" role="img">
+                                        <path d="M24 5 39 11v11c0 10-6 17-15 21C15 39 9 32 9 22V11l15-6Z"></path>
+                                        <path d="m17 24 5 5 10-12"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span>Índice total de fiabilidad</span>
+                                    <strong id="psy-reliability">--%</strong>
+                                </div>
+                                <div class="metric-progress"><span id="psy-reliability-bar"></span></div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- NEW: 3-layer radar chart section -->
                     <section class="insight-card radar-panel glass-panel">
                         <div class="section-heading">
                             <div>
                                 <p class="screen-kicker">Mapa de rendimiento</p>
-                                <h3>Radar de Dimensiones</h3>
+                                <h3>Radar modular por tier</h3>
                             </div>
+                            <span class="tier-chip" id="resultsTierLabel">Essential</span>
                         </div>
                         <div class="radar-chart-shell">
                             <div class="radar-legend" id="radarLegend" aria-label="Leyenda del radar"></div>
                             <div class="radar-canvas-wrapper">
-                                <canvas id="radarChart" width="620" height="360" class="radar-chart"></canvas>
+                                <canvas id="radarChartCanvas" width="640" height="400" class="radar-chart"></canvas>
                             </div>
                         </div>
                     </section>
                 </div>
 
+                <!-- Progressive bar chart + profile affinity (used by app.js) -->
                 <section class="insight-grid">
+                    <article class="glass-panel insight-card full-width">
+                        <div class="section-heading">
+                            <div>
+                                <p class="screen-kicker">Desglose de Dimensiones</p>
+                                <h3>Percentiles por dimensión</h3>
+                            </div>
+                        </div>
+                        <div id="dimensionsChartBox" class="dimensions-chart-box"></div>
+                    </article>
+
                     <article class="glass-panel insight-card">
                         <div class="section-heading">
                             <div>
@@ -341,8 +482,14 @@
                         </div>
                         <div id="percentilesGrid" class="percentile-grid"></div>
                     </article>
+
+                    <!-- Profile affinity box (used by app.js) -->
+                    <article class="glass-panel insight-card full-width">
+                        <div id="primaryProfileBox" class="profile-affinity-box"></div>
+                    </article>
                 </section>
 
+                <!-- Actions row -->
                 <section class="action-row">
                     <div class="action-copy">
                         <p class="screen-kicker">Acciones</p>
@@ -357,115 +504,13 @@
                             </svg>
                             <span>LinkedIn</span>
                         </button>
-                        <button class="primary-button" data-action="get-recommendations">Ver recomendaciones</button>
                     </div>
                 </section>
 
                 <div class="footer-actions">
                     <div class="button-group">
-                        <button class="primary-button" data-action="prev-question">Anterior</button>
-                        <button class="primary-button primary-button-right" data-action="finish">Siguiente</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </template>
-
-    <template id="screen-closure">
-        <section class="screen screen-closure">
-            <div class="closure-shell glass-panel">
-                <div class="closure-copy">
-                    <p class="screen-kicker">Siguiente paso</p>
-                    <h2>Tu ruta de mejora ya está lista</h2>
-                    <p class="intro-summary">Gracias por completar el diagnóstico. La Dimension sugiere un enfoque equilibrado entre empatía, claridad y ejecución.</p>
-                </div>
-
-                <div class="closure-grid">
-                    <article class="info-card">
-                        <div class="info-card-top">
-                            <div class="card-icon">↗</div>
-                            <h3>Mentoría relacional</h3>
-                        </div>
-                        <p>Practica respuestas más calmadas y estratégicas en escenarios de alto conflicto.</p>
-                    </article>
-
-                    <article class="info-card">
-                        <div class="info-card-top">
-                            <div class="card-icon">◌</div>
-                            <h3>Comunicación consciente</h3>
-                        </div>
-                        <p>Convierte tensión en acuerdos con lenguaje más claro y seguro.</p>
-                    </article>
-
-                    <article class="info-card">
-                        <div class="info-card-top">
-                            <div class="card-icon">🏁</div>
-                            <h3>Acción inmediata</h3>
-                        </div>
-                        <p>Define un plan corto con pasos concretos para tu próxima interacción clave.</p>
-                    </article>
-                </div>
-
-                <div class="footer-actions">
-                    <p class="tiny-copy">Puedes reiniciar el diagnóstico o volver al inicio cuando quieras.</p>
-                    <div class="button-group">
-                        <button class="primary-button" data-action="go-results">Ver resultados</button>
+                        <button class="primary-button" data-action="go-comparative">Análisis comparativo</button>
                         <button class="primary-button primary-button-right" data-action="finish">Inicio</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </template>
-
-    <template id="screen-demographics">
-        <section class="screen screen-demographics">
-            <div class="demographics-shell glass-panel">
-                <div class="demo-header">
-                    <p class="screen-kicker">Información demográfica</p>
-                    <h2>Para mejorar el análisis comparativo</h2>
-                    <p class="intro-summary">Estos datos nos ayudan a comparar estilos de conflicto según contextos. Son opcionales.</p>
-                </div>
-
-                <form id="demographicsForm" class="demographics-form">
-                    <div class="form-group">
-                        <label for="ageInput">Rango de edad (opcional)</label>
-                        <select id="ageInput" name="age" class="form-control">
-                            <option value="">Prefiero no responder</option>
-                            <option value="18-25">18-25 años</option>
-                            <option value="26-35">26-35 años</option>
-                            <option value="36-45">36-45 años</option>
-                            <option value="46-55">46-55 años</option>
-                            <option value="56+">56+ años</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="genderInput">Género (opcional)</label>
-                        <select id="genderInput" name="gender" class="form-control">
-                            <option value="">Prefiero no responder</option>
-                            <option value="Masculino">Masculino</option>
-                            <option value="Femenino">Femenino</option>
-                            <option value="No binario">No binario</option>
-                            <option value="Otro">Otro</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="countryInput">País (opcional)</label>
-                        <input type="text" id="countryInput" name="country" class="form-control" placeholder="Ej: Argentina, España, México...">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="customInput">Contexto o empresa (opcional)</label>
-                        <input type="text" id="customInput" name="custom" class="form-control" placeholder="Ej: Startup, ONG, Corporativo...">
-                    </div>
-                </form>
-
-                <div class="footer-actions">
-                    <p class="tiny-copy">Todos los campos son opcionales y anónimos</p>
-                    <div class="button-group">
-                        <button class="secondary-button" data-action="skip-demographics">Omitir</button>
-                        <button class="primary-button primary-button-right" data-action="submit-demographics">Continuar</button>
                     </div>
                 </div>
             </div>
